@@ -1,0 +1,350 @@
+/* ==========================================================================
+   v2 Fluid Adaptive Split-Screen Architecture
+   - Full-viewport adaptive left/right columns (no rigid outer cap)
+   - Left Reading Pane: Natural top-aligned flow (NOT vertically centered)
+   - Right Question Pane: Enlarged card, vertically centered, moderate L/R padding
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--ui-font-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+body.is-smart-dragging {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg-page);
+}
+
+/* --------------------------------------------------------------------------
+   Top Global Toolbar
+   -------------------------------------------------------------------------- */
+.topbar {
+  height: var(--topbar-h);
+  padding: 0 clamp(14px, 2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+.topbar-left,
+.topbar-center,
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   Exam Navigation Sub-bar
+   -------------------------------------------------------------------------- */
+.exam-subbar {
+  height: var(--subbar-h);
+  padding: 0 clamp(14px, 2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  z-index: 30;
+  flex-shrink: 0;
+}
+
+.subbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.subbar-left::-webkit-scrollbar {
+  display: none;
+}
+
+.subbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Main Workspace: 100% Fluid Adaptive Split-Screen
+   -------------------------------------------------------------------------- */
+.workspace-main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: var(--bg-page);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  position: relative;
+}
+
+.quiz-workspace {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+}
+
+.quiz-workspace.is-hidden {
+  display: none;
+}
+
+/* Left Reading Pane: Fluid Width, Natural Top-Aligned Flow (NOT vertically centered) */
+.left-pane {
+  flex: 0 0 var(--left-pane-ratio);
+  width: var(--left-pane-ratio);
+  min-width: 320px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Top-aligned natural reading flow */
+  padding: clamp(20px, 2.8vh, 34px) var(--pane-gutter) 40px;
+  border-right: 1px solid var(--border-light);
+  background: var(--bg-page);
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+/* 自适应阅读区：
+   - 自适应模式：--reading-max-width = 100%，正文铺满整栏（超宽屏由 --reading-fluid-cap 兜底）
+   - 固定行宽模式：--reading-max-width = 具体 px，保留经典短行阅读
+   两种模式都随窗口 / 拖拽分栏实时伸缩，批注画布由 ResizeObserver 同步重绘 */
+.passage-flow-wrap {
+  width: 100%;
+  max-width: min(100%, var(--reading-max-width), var(--reading-fluid-cap));
+  margin: 0 auto; /* Horizontally balanced within adaptive pane, NOT vertically centered */
+  position: relative;
+  padding: 4px 6px 24px;
+}
+
+/* Resizable Column Divider Handle */
+.pane-resizer {
+  width: 8px;
+  margin-left: -4px;
+  margin-right: -4px;
+  cursor: col-resize;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 20;
+}
+.pane-resizer::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 44px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  opacity: 0.25;
+  transition: opacity 0.2s, background 0.2s, height 0.2s;
+}
+.pane-resizer:hover::after,
+.pane-resizer.is-dragging::after {
+  opacity: 1;
+  height: 64px;
+  background: var(--brand-primary);
+}
+
+/* Right Question Pane: Fluid Remaining Width, Vertically Centered, Enlarged Card, Moderate L/R Spacing */
+.right-pane {
+  flex: 1 1 auto;
+  min-width: 360px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  position: relative;
+  overflow: hidden;
+}
+
+.question-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.6vh, 32px) var(--pane-gutter) 14px;
+}
+
+/* 答题卡相对垂直居中的整体上移量，由 JS 按「可用余量 / 2」实时计算后写入（默认 40px = 上移 20px）。
+   居中盒加底部内边距 = 视觉上移一半；超出余量时 JS 会自动收敛，保证永不裁切、不产生滚动条 */
+/* Enlarged + Vertically Centered + 自适应铺满右栏（超宽屏由 --answer-card-max-width 兜底） */
+.question-center-wrap {
+  width: 100%;
+  max-width: min(100%, var(--answer-card-max-width));
+  margin: auto; /* Vertically & horizontally centered comfortably */
+  padding-bottom: var(--answer-card-lift, 40px);
+  position: relative;
+}
+
+/* Right-side Dedicated Bottom Dock for Enlarged Annotation Toolbar */
+.right-toolbar-dock {
+  flex-shrink: 0;
+  padding: 10px clamp(16px, 2.5vw, 32px) 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to top, var(--bg-page) 82%, transparent);
+  z-index: 25;
+}
+
+/* Canvas Overlay locked strictly to scrollable content wrapper */
+.annotation-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+  touch-action: auto;
+}
+
+.annotation-canvas.is-drawing-active {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.annotation-canvas.is-eraser-active {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: cell;
+}
+
+/* Custom Green Arrow Cursor on Smart Mode Surfaces */
+.is-smart-cursor-surface {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L4 19.5L8.6 15.1L12.1 21.8L14.8 20.4L11.3 13.7L17.4 13.7Z' fill='%2322c55e' stroke='%2314532d' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
+}
+
+/* Responsive Tablet / Narrow Screen */
+@media (max-width: 1080px) {
+  .topbar {
+    gap: 8px;
+  }
+  .brand-mark span:last-child {
+    display: none;
+  }
+  .left-pane {
+    min-width: 280px;
+  }
+  .right-pane {
+    min-width: 320px;
+  }
+}
+
+@media (max-width: 820px) {
+  html, body {
+    overflow: auto;
+  }
+  .app-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+  .quiz-workspace {
+    flex-direction: column;
+    height: auto;
+  }
+  .left-pane, .right-pane {
+    flex: none;
+    width: 100% !important;
+    min-width: 0;
+    height: auto;
+    border-right: none;
+  }
+  .left-pane {
+    border-bottom: 1px solid var(--border-light);
+  }
+  .pane-resizer {
+    display: none;
+  }
+}

@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026-11-13 日程</title><style>
+:root{--bg:#ffffff;--card:#ffffff;--card2:#f1f3f6;--fg:#1f2328;--mut:#59636e;--bd:#d8dee4;--acc:#0969da;
+--ok:#1a9f63;--warn:#d98a00;--bad:#d1242f}
+.card,.blk,.kpi{box-shadow:0 1px 3px rgba(31,35,40,.08)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.6 "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+a{color:var(--acc);text-decoration:none;word-break:keep-all}a:hover{text-decoration:underline}
+header.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;padding:10px 24px;
+background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+header.top .brand{font-weight:700;font-size:18px}
+nav a{padding:6px 14px;border-radius:8px;color:var(--mut);font-weight:600}
+nav a.on{background:var(--card2);color:var(--fg)}
+.sp{flex:1}.clock{font:700 26px/1 ui-monospace,Consolas,monospace;letter-spacing:1px}
+button.fs{background:var(--card2);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
+main{padding:20px 28px 60px;max-width:1800px;margin:0 auto}
+h1{font-size:30px;margin:6px 0 4px}.sub{color:var(--mut)}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.grid>*,.g2>*{min-width:0}
+.card{overflow-wrap:anywhere}.g2{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.g2,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 20px}
+.card>h2,.card>summary{font-size:19px;margin:0 0 10px;font-weight:700}
+details.card>summary{cursor:pointer;margin:0}details.card[open]>summary{margin-bottom:10px}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 18px;min-width:150px}
+.kpi b{display:block;font-size:28px;line-height:1.2}.kpi span{color:var(--mut);font-size:13px}
+.blk{display:grid;grid-template-columns:120px 1fr;gap:16px;background:var(--card);border:1px solid var(--bd);
+border-left:6px solid var(--c);border-radius:12px;padding:14px 18px;margin-bottom:14px;position:relative}
+.blk .tm{font:700 22px/1.2 ui-monospace,Consolas,monospace}.blk .tm small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.blk .tt{font-size:20px;font-weight:700;margin-bottom:6px}
+.blk .badge{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:3px;background:var(--card2);color:var(--mut)}
+.blk.done{opacity:.62}.blk.done .badge.st{background:rgba(54,201,138,.18);color:var(--ok)}
+.blk.now{box-shadow:0 0 0 2px var(--c),0 0 28px -6px var(--c);opacity:1}
+.blk.now .badge.st{background:var(--c);color:#fff}
+.blk.overdue .badge.st{background:rgba(255,92,92,.18);color:var(--bad)}
+.blk.next .badge.st{background:rgba(255,176,32,.18);color:var(--warn)}
+.blk .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--c);border-radius:0 0 0 12px}
+.blk .body{font-size:15px}.blk .body>ul{margin:6px 0}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:3px 0}
+li.task{list-style:none;margin-left:-20px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+li.task>span:nth-child(2){flex:1}li.task>ul,li.task>ol{flex-basis:100%;margin-left:18px}
+.box{flex:none;width:18px;height:18px;margin-top:3px;border:2px solid var(--mut);border-radius:5px;font-size:12px;
+line-height:14px;text-align:center;color:#fff}
+li.task.done>.box{background:var(--ok);border-color:var(--ok)}li.task.done>span:nth-child(2){color:var(--mut);text-decoration:line-through}
+mark{background:#fff1a8;color:#5c4400;padding:0 3px;border-radius:3px}
+code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--card2);padding:10px;border-radius:8px;overflow:auto}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border:1px solid var(--bd);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card2);white-space:nowrap}td:first-child{white-space:nowrap}
+.callout{border-left:4px solid var(--acc);background:rgba(122,162,255,.07);border-radius:8px;padding:8px 12px;margin:8px 0}
+.callout .ct,.callout>summary{font-weight:600;cursor:default}.callout>summary{cursor:pointer}
+.c-warning,.c-important{border-color:var(--warn);background:rgba(255,176,32,.07)}
+.c-tip{border-color:var(--ok);background:rgba(54,201,138,.07)}.c-success{border-color:var(--ok)}
+.c-note{border-color:#b388ff;background:rgba(179,136,255,.07)}
+blockquote{border-left:3px solid var(--bd);margin:8px 0;padding:2px 12px;color:var(--mut)}
+.gantt{position:relative}.grow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin:10px 0}
+.gtrack{position:relative;height:34px;background:var(--card2);border-radius:8px}
+.gseg{position:absolute;top:3px;bottom:3px;border-radius:6px;font-size:12.5px;padding:0 8px;line-height:28px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.gtoday{position:absolute;top:-6px;bottom:-6px;width:2px;background:#1f2328;box-shadow:0 0 6px rgba(0,0,0,.35)}
+.gexam{position:absolute;top:-4px;font-size:16px;transform:translateX(-50%)}
+.gaxis{position:relative;height:20px;margin-left:162px;color:var(--mut);font-size:12px}
+.gaxis span{position:absolute;transform:translateX(-50%)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bars .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars .b{width:100%;max-width:46px;border-radius:6px 6px 0 0;background:var(--acc);min-height:2px}
+.bars .lbl{font-size:12px;color:var(--mut);text-align:center;line-height:1.25}.bars .v{font-size:12px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}@media(max-width:1100px){.cd{grid-template-columns:repeat(2,1fr)}}.cd .kpi{border-top:4px solid var(--c)}
+.daynav{display:flex;gap:10px;align-items:center;margin:4px 0 0}
+.daynav a{background:var(--card2);padding:4px 12px;border-radius:8px}
+.foot{color:var(--mut);font-size:12.5px;margin-top:30px}
+.prog{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--ok)}
+.memo p{margin:4px 0}
+main.essay{max-width:2400px;font-size:15px;line-height:1.6;padding:16px 28px 60px}
+.essay .sub{font-size:14px}
+.essay h1{font-size:26px}
+.essay .card>summary{font-size:18px;font-weight:700;color:var(--sc,var(--fg))}
+.essay details.card{border-left:5px solid var(--sc,var(--bd));padding:12px 18px}
+.essay h4{font-size:16px;margin:12px 0 4px;color:var(--sc,var(--fg))}
+.essay h5{font-size:15px;margin:10px 0 4px}
+.essay table{font-size:14px;margin:8px 0}
+.essay th,.essay td{padding:5px 9px}
+.essay td:first-child{white-space:normal}
+.essay code{font-size:.93em}
+.essay td code{font-size:1em}
+.essay td:last-child{min-width:7.5em}
+.essay li{margin:3px 0}
+.essay .callout{padding:8px 12px}
+.essay [id]{scroll-margin-top:120px}
+/* 小作文 / 大作文并排区：保持原来的大字号，加底色和粗边框突出 */
+.essay-pair{font-size:19px;line-height:1.75}
+.essay-pair .card>summary{font-size:25px;font-weight:800}
+.essay-pair details.card{border:2px solid var(--sc);border-left-width:8px;padding:18px 26px;box-shadow:0 4px 16px rgba(31,35,40,.12)}
+.essay-pair h4{font-size:22px;margin:18px 0 6px}
+.essay-pair h5{font-size:20px;margin:14px 0 4px}
+.essay-pair table{font-size:18px;margin:10px 0;table-layout:auto}
+.essay-pair th,.essay-pair td{padding:8px 12px}
+.essay-pair li{margin:5px 0}
+.essay-pair .callout{padding:10px 16px}
+.jump{position:sticky;top:58px;z-index:9;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;padding:8px 12px;
+background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border:1px solid var(--bd);border-radius:12px;box-shadow:0 2px 8px rgba(31,35,40,.10)}
+.jump a{display:inline-block;padding:2px 10px;border-radius:8px;border:2px solid var(--sc);color:var(--sc);font-weight:700;font-size:13px;line-height:1.5;background:#fff;white-space:nowrap}
+.jump a:hover{background:var(--sc);color:#fff;text-decoration:none}
+.jump a.big{background:var(--sc);color:#fff;font-size:18px;padding:5px 18px}
+.jump a.big:hover{filter:brightness(1.12)}
+.jump .jsep{width:2px;align-self:stretch;background:var(--bd);margin:0 4px}
+.pair-band{margin:20px 0;padding:18px 20px 22px;border:3px solid #d4a72c;border-radius:18px;background:#fff8e1}
+.pair-band>h2{margin:0 0 14px;font-size:26px}
+.essay-pair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.essay-pair>.card{margin:0}
+.essay .col-tag{display:inline-block;font-size:15px;padding:1px 12px;border-radius:99px;margin-left:10px;background:var(--sc);color:#fff;font-weight:700;vertical-align:3px}
+@media(max-width:1300px){.essay-pair{grid-template-columns:1fr}}
+a.entry{display:block;color:inherit;border-top:4px solid var(--ok)}a.entry:hover{text-decoration:none;box-shadow:0 2px 10px rgba(31,35,40,.16)}
+a.entry h2{margin:0 0 6px}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script></head><body data-ver="2026-11-30 08:52:38"><header class="top"><span class="brand">考研总控台</span><nav><a href="index.html" class="">今日</a><a href="overall.html" class="">总规划</a><a href="math.html" class="">数学</a><a href="english.html" class="">英语</a><a href="804.html" class="">804</a><a href="politics.html" class="">政治</a></nav><span class="sp"></span><span class="clock" id="clock"></span><button class="fs" onclick="fs()" title="快捷键 F">⛶ 全屏</button></header><main class=""><h1>📅 11 月 13 日 · 周五</h1><div class="sub">🟢 正常推进（周五）</div><div class="daynav"><a href="day-2026-11-12.html">← 11/12</a><a href="index.html">今天</a><a href="day-2026-11-14.html">11/14 →</a><a class="wl" href="obsidian://open?vault=AI-Workspace&file=obsidian-daily/11%E6%9C%88/2026-11-13.md">在 Obsidian 打开日报</a></div><div class="kpis"><div class="kpi"><b>2/5</b><span>主任务已勾</span></div><div class="kpi"><b>6/18</b><span>子任务已勾</span></div><div class="kpi"><b>6.7h</b><span>排程时长（目标 7.0h）</span></div></div><div class="cd"><div class="kpi" style="--c:#2f6fe0"><b data-exam="2026-12-20T08:30:00">–</b><span>天 · 302 数学二｜12/20 08:30</span></div><div class="kpi" style="--c:#1a9f63"><b data-exam="2026-12-19T14:00:00">–</b><span>天 · 202 英语二｜12/19 14:00</span></div><div class="kpi" style="--c:#e8830c"><b data-exam="2026-12-20T14:00:00">–</b><span>天 · 804 数据结构与 C｜12/20 14:00</span></div><div class="kpi" style="--c:#e0436a"><b data-exam="2026-12-19T08:30:00">–</b><span>天 · 101 政治｜12/19 08:30</span></div></div><div class="grid g2" style="margin-top:18px"><div><div class="blk" style="--c:#1a9f63" data-date="2026-11-13" data-s="480" data-e="570"><div class="tm">08:00<small>至 09:30 · 90′</small></div><div><div class="tt">英语二 · 阅读 2022 T2 + 翻译 2016<span class="badge st">未勾</span><span class=badge>子任务 0/4</span></div><div class="body"><div class="callout c-tip"><div class="ct"><strong>题面 / 落盘</strong>：卷面 <code>personal/materials/english/真题/2022年考研英语(二)真题与答案.docx</code>（Text 2）＋ <code>personal/materials/english/真题/2016英语二考研英语真题.docx</code>（翻译段）｜记录 <code>workspace/outputs/english/reading/2026-11-13-2022-Text2.md</code>、<code>workspace/outputs/english/translation/2016.md</code>（<strong><code>translation/</code> 目录至今不存在，先建</strong>）｜追踪表 <a class="wl" href="obsidian://open?vault=AI-Workspace&file=english2-progress">english2-progress</a> §四（翻译表 11/12 四 2016 行填自评）</div></div><ul><li class="task"><span class="box"></span><span>08:00-09:30 英语二：阅读 2022 T2 精做 + 翻译 2016</span><ul><li class="task"><span class="box"></span><span>18分钟：限时盲做 2022 T2（不查词），答案先记纸上</span></li><li class="task"><span class="box"></span><span>22分钟：逐题回原文定位，错项各写一句错因；<strong>落笔前在选项旁写原文句号与主语，写不出不选</strong>（21/24 同型已 2 次，第 3 次立项）</span></li><li class="task"><span class="box"></span><span>20分钟：拆 1–2 个长难句，抄进追踪表（产物＝追踪表新增行）</span></li><li class="task"><span class="box"></span><span>30分钟：翻译 2016 手写 20′ + 对照参考译文逐句查 10′，落 <code>translation/2016.md</code></span></li><li>📝 <strong>今日卡点/错题数</strong>：T2 对 X/5 ＋ 每个错项类型 ＋ 生词 N 个 ＋ 翻译自评 X/15</li></ul></li></ul></div></div><div class="bar"></div></div><div class="blk done" style="--c:#2f6fe0" data-date="2026-11-13" data-s="580" data-e="680"><div class="tm">09:40<small>至 11:20 · 100′</small></div><div><div class="tt">数学二 · 2023 重做 + 阶段一收口复核（100′）<span class="badge st">已勾</span><span class=badge>子任务 4/4</span></div><div class="body"><div class="callout c-tip"><div class="ct"><strong>题面 / 落盘</strong>：重做卷面 <code>personal/materials/math/数学二真题/2023.md</code>（6→L120｜12→L202｜18→L293）｜变式 <code>workspace/outputs/math/2026-11-11-综合-2023整卷战况.md</code> <strong>只读 §2（L255–L278）</strong>｜<strong>收口复核题面（题干在内，答案已折叠）</strong> <a class="wl" href="obsidian://open?vault=AI-Workspace&file=2026-11-13-%E9%98%B6%E6%AE%B5%E4%B8%80%E6%94%B6%E5%8F%A3%E5%A4%8D%E6%A0%B8%E9%A2%98%E9%9D%A2">2026-11-13-阶段一收口复核题面</a> ＝ <code>workspace/outputs/math/2026-11-13-阶段一收口复核题面.md</code>｜落盘 <code>workspace/outputs/math/2026-11-13-综合-2023重做与默写.md</code>（@math 建）＋ 复核结果填题面文件末尾「记录」｜错因回写 <a class="wl" href="obsidian://open?vault=AI-Workspace&file=%E9%94%99%E9%A2%98%E7%94%BB%E5%83%8F">错题画像</a>｜<a class="wl" href="obsidian://open?vault=AI-Workspace&file=math2-progress">math2-progress</a></div><p>[!danger] <strong>不许看</strong>：同一战况文件的 §1 逐题批改（L33–L253）与 §3 —— 答案和错因都在里面，翻了这场就白做<br>承接 11/11 战况 §3：原排 11/12 09:40 起重做 6/12/15/18，被 2022 解答占用未做。<strong>第 15 题不在此段</strong>：11/12 保温已二刷（错），三刷排 11/14 保温段。<br>题面文件 §一 三轮复核 ＝ 验收③（2020 面积比、2018 积分方程各再 ✅ 一次）；§二 默写 7 条 ＝ 验收⑥。</p></div><ul><li class="task done"><span class="box">✓</span><span>09:40-11:20 数学：2023 第 6/12/18 闭卷重做 + 变式 8 道 + 三轮复核 + 验收⑥ 默写</span><ul><li class="task done"><span class="box">✓</span><span>45分钟：2023 第 6、12、18 题闭卷重做（一次算对率 ≥75%）</span></li><li class="task done"><span class="box">✓</span><span>30分钟：变式 8 道闭卷（做完再对答案）</span></li><li class="task done"><span class="box">✓</span><span>15分钟：三轮复核 2 题（<a class="wl" href="obsidian://open?vault=AI-Workspace&file=2026-11-13-%E9%98%B6%E6%AE%B5%E4%B8%80%E6%94%B6%E5%8F%A3%E5%A4%8D%E6%A0%B8%E9%A2%98%E9%9D%A2">2026-11-13-阶段一收口复核题面</a> §一：2018 积分方程、2020 面积比）</span></li><li class="task done"><span class="box">✓</span><span>10分钟：验收⑥ 默写 7 条（同文件 §二，答案已折叠）</span></li><li>📝 <strong>今日卡点/错题数</strong>：重做对 X/3 ＋ 变式对 X/8 ＋ 三轮 2018/2020 各 ✅❌ ＋ 默写 X/7 ＋ 错在第几步</li></ul></li></ul></div></div><div class="bar"></div></div><div class="blk" style="--c:#e8830c" data-date="2026-11-13" data-s="840" data-e="990"><div class="tm">14:00<small>至 16:30 · 150′</small></div><div><div class="tt">804 · ds05 + ds06<span class="badge st">未勾</span><span class=badge>子任务 0/4</span></div><div class="body"><div class="callout c-tip"><div class="ct"><strong>题面 / 落盘</strong>：题面 <a class="wl" href="obsidian://open?vault=AI-Workspace&file=00-%E9%A2%98%E7%9B%AE%E6%80%BB%E8%A1%A8">00-题目总表</a>｜代码 <code>workspace/outputs/804/题目/数据结构真题/代码/ds05_str_bubble.c</code>（2025 字符串稳定冒泡）、<code>ds06_sort_trace.c</code>（直接插入 / 快排划分 / 折半查找）｜台账 <a class="wl" href="obsidian://open?vault=AI-Workspace&file=804-c-%E9%A2%98%E7%8A%B6%E6%80%81%E5%8F%B0%E8%B4%A6">804-c-题状态台账</a>（路径 / gcc / 三组输出 / 复杂度逐行填）｜子看板 <code>workspace/outputs/804/804-2-progress.md</code> L57</div><p>2024 卷改期，闸门没有触发，<strong>今天按 W3 原排走，不套四档分诊表</strong>。要求：gcc c99/c11 零警告 ＋ 边界输出，缺一样按未做。</p></div><ul><li class="task"><span class="box"></span><span>14:00-16:30 专业课 804：ds05 稳定冒泡 + ds06 三件</span><ul><li class="task"><span class="box"></span><span>10分钟：入场 —— 打开 ds05 / ds06，确认 main 与判分点</span></li><li class="task"><span class="box"></span><span>60分钟：<code>ds05</code> 补完，gcc c99/c11 零警告，三组输出（含空串、等长串）</span></li><li class="task"><span class="box"></span><span>60分钟：<code>ds06</code> 直接插入 / 快排划分 / 折半查找，每个一组边界输出</span></li><li class="task"><span class="box"></span><span>20分钟：台账逐行填（路径 / gcc / 三组输出 / 复杂度）</span></li><li>📝 <strong>今日卡点/错题数</strong>：ds05 / ds06 编译结果 ＋ 输出是否逐字符一致 ＋ 卡在哪个函数</li></ul></li></ul></div></div><div class="bar"></div></div><div class="blk done" style="--c:#2f6fe0" data-date="2026-11-13" data-s="1230" data-e="1260"><div class="tm">20:30<small>至 21:00 · 30′</small></div><div><div class="tt">数学二 · 计算保温 5 题（12′ 限时）<span class="badge st">已勾</span><span class=badge>子任务 2/2</span></div><div class="body"><div class="callout c-tip"><div class="ct"><strong>题面 / 落盘</strong>：题面卡 <code>workspace/outputs/math/保温5题-题面卡.md</code> → <code>## 2026-11-13</code> 段（<strong>5 题题干＋出处＋行号已出，助教 18:20 代排，别再临场找题</strong>）｜记录直接填该段「### 记录（11/13）」｜2023 第 15 题三刷排 11/14，不占今天</div></div><ul><li class="task done"><span class="box">✓</span><span>20:30-21:00 数学二：计算保温 5 题限时 12′</span><ul><li class="task done"><span class="box">✓</span><span>12分钟：<strong>5 题限时 12 分钟</strong>，一次算对率 ≥90%（＝5/5）才算过。5 题＝变式 A（隐函数 $x^{3}+y^{3}=2$）、2022 第 12 题原题、2010 行列式 $\lvert A^{-1}+B\rvert$、2012 行列式 $\lvert BA^{*}\rvert$、2022 第 13 题（定积分有理函数）</span></li><li class="task done"><span class="box">✓</span><span>8分钟：订正 ＋ 每条记「错在第几步」，写进题面卡记录区</span></li><li>📝 <strong>今日卡点/错题数</strong>：对 X/5 ＋ 一次算对率（%）＋ 起止时间</li></ul></li></ul></div></div><div class="bar"></div></div><div class="blk" style="--c:#8c959f" data-date="2026-11-13" data-s="1260" data-e="1290"><div class="tm">21:00<small>至 21:30 · 30′</small></div><div><div class="tt">复盘 + 定 11/14<span class="badge st">未勾</span><span class=badge>子任务 0/4</span></div><div class="body"><div class="callout c-tip"><div class="ct"><strong>题面 / 落盘</strong>：无卷面｜落盘 <a class="wl" href="obsidian://open?vault=AI-Workspace&file=study-progress">study-progress</a>「近 7 日完成率」＋ <a class="wl" href="obsidian://open?vault=AI-Workspace&file=math2-progress">math2-progress</a> / <a class="wl" href="obsidian://open?vault=AI-Workspace&file=804-2-progress">804-2-progress</a> / <a class="wl" href="obsidian://open?vault=AI-Workspace&file=english2-progress">english2-progress</a>｜明日看板由 @study-coach 建（结转欠账区固定在最前）</div></div><ul><li class="task"><span class="box"></span><span>21:00-21:30 复盘 + 定 11/14</span><ul><li class="task"><span class="box"></span><span>10分钟：804 ds05 / ds06 结果 ＋ 英语 T2 / 翻译 2016 产物是否落盘</span></li><li class="task"><span class="box"></span><span>10分钟：数学重做对 X/3、变式对 X/8、默写 X/7</span></li><li class="task"><span class="box"></span><span>5分钟：回写三科子看板，近 7 日完成率一并更新</span></li><li class="task"><span class="box"></span><span>5分钟：收工睡觉</span></li></ul></li></ul></div></div><div class="bar"></div></div></div><div><div class="card"><h2>🟡 结转欠账（固定区块 · 不占时段、不进巡检）</h2><div class="callout c-warning"><div class="ct">口径（固定，不许删改；11/8 立、11/11 22:5x 定「挪到全天最前」、11/11 深定「区块固定」）</div><ol start="1"><li><strong>位置固定</strong>：本区<strong>永远在所有带时间段的主任务之前</strong>，日程怎么改都不许把它挪下去、合并进别的区、或改名成「不排时段」。</li><li><strong>条目固定</strong>：昨天本区每一条<strong>逐条搬入</strong>（含已完成打勾项，留痕一天）。只有两种可移出：① 当日做完 <code>[x]</code>；② 已排进今日主任务时段 —— 条目<strong>仍留在区内</strong>，只在行尾标「→ 已排 HH:MM-HH:MM，不重复计」。</li><li><strong>格式固定</strong>：<code>- [ ] ==描述==</code> 双等号高亮；不占时段、不进后台巡检、<strong>不计入完成率分母</strong>。</li><li><strong>只增不隐</strong>：连续 3 天未动加 🔴；连续 7 天未动必须给处置方案（改判 / 砍掉 / 换时段），不许无声挂账。</li></ol></div><h4>未完成（双等号高亮）</h4><ul><li class="task"><span class="box"></span><span><mark>804：2024 卷整卷 180′ 闭卷（无时间段，你自己找时间做）</mark> —— 11/12 14:00 段改期（你 11/12 23:5x 裁定）；交卷报<strong>四块分数</strong>（客观选择 / 填空 / 手算大题 / 卷内代码题）＋总分＋空白题号，≥105 过第一道闸门不变；<strong>做之前不套 <code>804-2-progress.md</code> L67–78 的四档分诊表</strong></span></li><li class="task done"><span class="box">✓</span><span><mark>804：2023 卷补报 C 填空 10 分、C 编程 30 分结果</mark> —— 11/12 11:18 归因文件 <code>workspace/outputs/804/2026-11-12-2023卷错题归因.md</code> L95 仍缺</span></li><li class="task done"><span class="box">✓</span><span><mark>数学：2023 卷第 21 题按模板默写一遍（不看解答）</mark> —— 11/11 战况 §3 排 11/12 内，11/12 无记录；同时「是否改判必做」仍待你裁定</span></li><li class="task"><span class="box"></span><span><mark>数学：18、19 限时复算（18 弧长配方 8′ / 19 分块定限 10′）</mark> —— 做对但超时＝负收益</span></li><li class="task done"><span class="box">✓</span><span>🔴 <mark>英语：翻译 2013（11/9、11/10 双欠）</mark> —— 双欠第四天；11/13 起翻译按 2016 跑（你 11/12 23:5x 裁定），本条仍挂此处、不占时段</span></li><li class="task"><span class="box"></span><span>🔴 <mark>804：ds03 二叉树（先/中/后序 + 深度 + 结点数 + 叶子数 + 递归查找）40′</mark> —— 11/10、11/11、11/12 三日挂账</span></li><li class="task"><span class="box"></span><span>🔴 <mark>804：课后习题第 4 章残 4 题（14·11·10·8）二刷 20′</mark> —— 11/10 首挂</span></li><li class="task done"><span class="box">✓</span><span><mark>804：第 5 章 static 变式 3 道 ＋ <code>pi</code> 两空 15′</mark> —— 11/11 判假（<code>.c</code> / gcc / 台账三样全无），不过则第 6 章不进 → 11/13 你自报「3 道变式＋<code>pi</code> 两空全对」，<strong>无落盘</strong>（台账没有这几道题的行，没处可填，已派 @804 补行）</span></li><li class="task done"><span class="box">✓</span><span>🔴 <mark>政治：核心考点记录（连续 13 天 0 行）</mark> —— 碎片 10′ 不进时段；11/30 硬检查点：仍 0 行则 12/1 起恢复 30′</span></li></ul><h4>已完成留痕（11/12 清账，11/14 删）</h4><ul><li class="task done"><span class="box">✓</span><span><mark>数学：五年 8 / 9 / 10 / 16 抽 6 题对错补报 20′</mark> —— <strong>11/13 你裁定砍掉</strong>，改为整卷订正时按 8/9/10/16 位置顺带汇总对错（10/31 起挂 13 天，不再单独抽题）</span></li><li class="task done"><span class="box">✓</span><span><mark>数学：物理应用 10 题闭卷 ≥8/10 ＋ 每题写微元式（验收标准⑤）</mark> —— 11/3 起挂账；<strong>11/12 你自报「全做了一遍」，并裁定验收⑤改为「做过一遍＋定时复习，不设对错线」</strong>（无落盘；复习节点交 @math 排）</span></li><li class="task done"><span class="box">✓</span><span><mark>数学：2022 卷 18 / 19 / 20① / 22① 复核</mark> —— <strong>11/12 已复核，四项均对</strong>（本人自报）</span></li><li class="task done"><span class="box">✓</span><span><mark>数学：21 题证明骨架（必要性两次拉格朗日 + 充分性反证）</mark> —— 11/9 整题空白，策略性放弃，<strong>待你裁定是否改判必做</strong></span></li><li class="task done"><span class="box">✓</span><span><mark>数学：11/11 2023 卷四块分数 ＋ 起止时间 ＋ 选填丢分单独统计</mark> —— 11/12 11:12 由已报数据反算结清：用时 157′｜选择 35/50｜填空 20/30｜总分 101/150，实力上限 96</span></li></ul><hr></div><div class="card memo"><h2>📌 今日 memo</h2><ol start="1"><li><strong>今日四件</strong>：① <strong>08:00–09:30 英语</strong>：2022 T2 精做 ＋ <strong>翻译 2016</strong>（11/12 23:5x 你裁定按 2016 跑），产物＝<code>reading/2026-11-13-2022-Text2.md</code> ＋ <code>translation/2016.md</code>（目录先建），勾了没产物按未做；② <strong>09:40–11:20 数学</strong>：2023 第 6/12/18 闭卷重做 ＋ 8 道变式 ＋ 验收⑥ 七条默写；③ <strong>14:00–16:30 804</strong>：<code>ds05</code> ＋ <code>ds06</code>，gcc 零警告 ＋ 边界输出；④ 20:30 保温 5 题 ＋ 21:00 复盘</li><li><strong>🟡 结转欠账在最前</strong>：新增 <strong>804 2024 卷整卷（无时间段，你自己找时间做）</strong>、2023 卷 C 填空/编程补报、2023 第 21 题默写；英语翻译 2013、804 ds03、第 4 章残 4 题、政治已加 🔴</li><li><strong>数学 16:45 段没排</strong>：没有依据（整卷在 11/14；2026 卷暂停，排到该套卷时再做），要排请给内容</li><li><strong>11/13 00:26 你的裁定</strong>：反例库 8 条已签、验收② 通过，改定时复习｜物理应用定时复习｜验收① 2026 卷 13 题暂停、不计入收口｜五年 8/9/10/16 砍掉｜三轮复核与默写 7 条的题面已建，链接在 09:40 段框里</li><li>昨日结算（11/12）：主任务 <strong>4/6（67%）</strong>＝数学 2022 解答（五题全对）＋物理应用（按你放宽后的口径）＋保温 4/5（第 15 题连续 2 次错）＋复盘；英语翻译零产物、804 2024 卷改期</li></ol></div><details class="card"><summary>📋 助教督学日志</summary><ul><li>23:58 [结转] 按你的口径把 11/13 实欠逐条转入 11/14「🟡 结转欠账」：数学两项（2023 第 6/12/18 重做＋变式 8 道＋复核＋默写、保温 5 题，均勾了零产物）、英语两项（2022 T2、翻译 2016）、804 一项（ds05/ds06），共 5 条新挂，全部不占时段、不进巡检、不计完成率分母；11/14 结转区共 14 条（含 5 条 <code>[x]</code> 留痕）。其中「复核＋默写」已排 11/14 16:45 段，条目仍在区内、行尾标「不重复计」。11/14 看板已建、study-sync 11/14 派单已写。</li><li>22:45 [复盘] 主任务 0/4（0%）：四个时段全未勾、📝 栏全空，<code>outputs/</code> 今日零学习产物（<code>translation/</code> 仍不存在，ds05/ds06 mtime 停 10/29，保温卡「记录（11/13）」未填），后台巡检记「今天已拿下 0 项」。已结转项中两项落实：804 第 5 章 static 变式＋<code>pi</code> 两空你自报全对（11/13 补勾，无落盘）；五年 8/9/10/16 按裁定砍掉。未勾、未报 ≠ 停摆结论，明天开局 5′ 先报：是没做还是做了没记。</li><li>00:35 [记] 804 第 5 章二轮：你自报 3 道 static 变式＋<code>pi</code> 两空全对，按自报记过、不计完成率分母。台账 §一之补二只有 20 道原题行，没有变式 3 道和 <code>pi</code> 两空的行，所以你没处可填；已派 @804 补 4 行。11/14 数学整卷定性为收口当天的加练。未改你的勾选。</li><li>00:30 [定] 数学阶段一收口 <strong>11/14</strong>；反例库 8 条与物理应用 10 题定时复习<strong>每隔 4 天、起点 11/12</strong>：11/16（一）、11/20（五）、11/24（二）、11/28（六）、12/2（三）、12/6（日）、12/10（四）、12/14（一）、12/18（五）。已写入派单和看板；本日报任务行、时间段未动。</li><li>00:25 [更新] 按你的裁定改 11/13 日报：① 反例库 8 条已签、验收② 通过；② 验收① 2026 卷暂停；③ 五年 8/9/10/16 砍掉，移入留痕；④ 09:40 段内部分钟重分配（重做 60→45′，新增三轮复核 15′），<strong>段起止时间 09:40-11:20 未动</strong>；⑤ 新建题面 <code>workspace/outputs/math/2026-11-13-阶段一收口复核题面.md</code>（三轮 2 题 + 默写 7 条，答案折叠）。</li><li>00:03 [生成] 11/13 看板由 @study-coach 建（依据：11/12 日报「今天任务结束了」＋ 你的裁定：804 2024 卷改无时间段、物理应用放宽、翻译按 2016、「建 11/13」）。时段＝11/12 日程结构（英语 08:00、数学 09:40、804 14:00、20:30 保温、21:00 复盘）；数学上午内容取自 11/11 战况 §3 未做项，804 取自 <code>804-2-progress.md</code> L57 原排。<strong>数学 16:45 段无依据，未排</strong>。未改任何子看板。</li></ul></details></div></div><div class="foot">由 build_dashboard.py 生成于 2026-11-30 08:52:38｜只读日报与看板，勾选请回 Obsidian</div></main><script>
+const pad=n=>String(n).padStart(2,'0');
+function localDate(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function tick(){
+  const now=new Date(),m=now.getHours()*60+now.getMinutes(),today=localDate(now);
+  const c=document.getElementById('clock');if(c)c.textContent=pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  let nextSet=false;
+  document.querySelectorAll('.blk[data-s]').forEach(b=>{
+    const st=b.querySelector('.badge.st'),bar=b.querySelector('.bar');
+    b.classList.remove('now','overdue','next');if(bar)bar.style.width='0';
+    if(b.dataset.date!==today){return}
+    const s=+b.dataset.s,e=+b.dataset.e,done=b.classList.contains('done');
+    if(m>=s&&m<e){b.classList.add('now');if(st)st.textContent=done?'进行中 · 已勾':'进行中 · 剩 '+(e-m)+' 分钟';
+      if(bar)bar.style.width=((m-s)/(e-s)*100)+'%'}
+    else if(m>=e){if(!done){b.classList.add('overdue');if(st)st.textContent='已过时段 · 未勾'}}
+    else{if(!nextSet&&!done){b.classList.add('next');nextSet=true;if(st)st.textContent=(s-m)+' 分钟后开始'}else if(st&&!done)st.textContent='未开始'}
+  });
+  document.querySelectorAll('[data-exam]').forEach(x=>{
+    const d=Math.ceil((new Date(x.dataset.exam)-now)/86400000);x.textContent=d>0?d:'今天'});
+}
+setInterval(tick,1000);tick();
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.addEventListener('keydown',e=>{if(e.key==='f'&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=='INPUT')fs()});
+function math(){if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[
+ {left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
+window.addEventListener('load',math);
+if(location.protocol.startsWith('http')){
+  const ver=document.body.dataset.ver;
+  setInterval(async()=>{try{
+    const v=(await (await fetch('version.txt',{cache:'no-store'})).text()).trim();
+    if(v&&v!==document.body.dataset.ver){
+      const t=await (await fetch(location.pathname,{cache:'no-store'})).text();
+      const doc=new DOMParser().parseFromString(t,'text/html');
+      document.querySelector('main').innerHTML=doc.querySelector('main').innerHTML;
+      document.body.dataset.ver=v;math();tick();}
+  }catch(e){}},30000);
+}
+</script></body></html>

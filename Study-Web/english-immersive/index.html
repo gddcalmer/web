@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>研读 v2 · 考研英语二沉浸式刷题与精读工作台（含2021全套真题）</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/intensive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== 1. 顶部全局工具栏 ==================== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark">
+          <span class="brand-badge">研</span>
+          <span>英语二刷题台</span>
+        </div>
+
+        <!-- 快捷查词框（支持实时联想 + 一键加入生词本） -->
+        <div class="search-box-wrap">
+          <div class="search-input-shell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="dictSearchInput"
+              class="search-input"
+              type="text"
+              placeholder="查单词，如 reskill / languid"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div id="searchDropdown" class="search-dropdown" role="listbox"></div>
+        </div>
+
+        <button id="openVocabModalBtn" class="toolbar-pill-btn" type="button" title="打开生词本（支持导出欧陆词典格式）">
+          <span>生词本</span>
+          <span id="vocabCountBadge" class="vocab-count-badge">0</span>
+        </button>
+      </div>
+
+      <!-- 中部：显式字号调节 + 排版外观浮层 -->
+      <div class="topbar-center">
+        <div class="font-control-group" role="group" aria-label="调节阅读字体大小">
+          <button id="fontDecreaseBtn" class="font-step-btn" type="button" title="减小字体">A-</button>
+          <span id="fontSizeReadout" class="font-size-readout" title="当前阅读字号">26px</span>
+          <button id="fontIncreaseBtn" class="font-step-btn" type="button" title="增大字体">A+</button>
+        </div>
+
+        <div id="settingsAnchor" class="popover-anchor">
+          <button id="openSettingsBtn" class="toolbar-pill-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>排版与外观</span>
+          </button>
+
+          <div id="settingsPopover" class="settings-popover">
+            <div class="setting-row">
+              <div class="setting-label"><span>背景主题（默认纯白）</span></div>
+              <div class="theme-swatches">
+                <button type="button" class="theme-swatch-btn is-active" data-theme-opt="white">
+                  <span class="swatch-dot" style="background:#ffffff;"></span>纯白
+                </button>
+                <button type="button" class="theme-swatch-btn" data-theme-opt="cream">
+                  <span class="swatch-dot" style="background:#faf6ed;"></span>米黄
+                </button>
+                <button type="button" class="theme-swatch-btn" data-theme-opt="dark">
+                  <span class="swatch-dot" style="background:#171b23;"></span>暗黑
+                </button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label"><span>行距疏密</span></div>
+              <div class="segmented-options">
+                <button type="button" class="seg-btn" data-lineheight-opt="1.65">紧凑</button>
+                <button type="button" class="seg-btn is-active" data-lineheight-opt="1.9">舒适</button>
+                <button type="button" class="seg-btn" data-lineheight-opt="2.15">宽松</button>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>阅读区宽度</span>
+                <span id="measureVal">自适应</span>
+              </div>
+              <div class="segmented-options is-two-up" style="margin-bottom:10px;">
+                <button type="button" class="seg-btn is-active" data-width-mode="adaptive">自适应</button>
+                <button type="button" class="seg-btn" data-width-mode="fixed">固定行宽</button>
+              </div>
+              <input id="measureSlider" class="range-slider" type="range" min="460" max="820" step="20" value="640" disabled />
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>左侧文章分栏占比（可拖拽中间线）</span>
+                <span id="columnRatioVal">46%</span>
+              </div>
+              <input id="columnRatioSlider" class="range-slider" type="range" min="35" max="65" step="1" value="46" />
+            </div>
+
+            <div class="toggle-switch-row">
+              <div>
+                <div class="toggle-desc">错题先折叠正确答案</div>
+                <div class="toggle-sub">答错后点击折叠栏才显示正确项与原文句</div>
+              </div>
+              <input id="hideWrongAnswerToggle" class="switch-input" type="checkbox" checked />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：专注计时器 + 答题/整页精读切换 -->
+      <div class="topbar-right">
+        <div id="timerPill" class="timer-pill">
+          <span id="timerDisplay">00:00</span>
+          <button id="timerToggleBtn" class="timer-icon-btn" type="button" title="暂停计时"></button>
+          <button id="timerResetBtn" class="timer-icon-btn" type="button" title="重置计时">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="刷题与精读模式切换">
+          <button type="button" class="mode-btn is-active" data-app-mode="quiz">答题模式</button>
+          <button type="button" class="mode-btn" data-app-mode="intensive">整页精读</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. 真题年份与题型导航栏 ==================== -->
+    <nav class="exam-subbar" aria-label="真题导航">
+      <div class="subbar-left">
+        <select id="yearSelect" class="year-select" aria-label="选择真题年份">
+          <option value="2021" selected>2021年（全卷）</option>
+        </select>
+        <div id="sectionTabs" class="section-tabs"></div>
+      </div>
+
+      <div class="subbar-right">
+        <button id="doubtModeBtn" class="doubt-btn" type="button" title="开启后点击左侧段落即可标记难点">
+          <span>没读懂 / 难点标记</span>
+        </button>
+        <button id="runSelfTestBtn" class="doubt-btn" type="button" title="一键运行 10 大核心功能自动化测试">
+          <span>功能自检</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== 3. 主工作区 ==================== -->
+    <main class="workspace-main">
+      <!-- 3A. 答题模式：100% 自适应左右分栏 -->
+      <div id="quizWorkspace" class="quiz-workspace">
+        <!-- 左侧：自然顶部对齐阅读原文区（不强行上下居中） -->
+        <section id="leftPane" class="left-pane" aria-label="英文阅读原文区">
+          <div id="passageFlowWrap" class="passage-flow-wrap">
+            <div class="passage-meta-header">
+              <span id="passageKicker" class="passage-kicker">2021年英语二 · Reading Comprehension Text 1</span>
+              <span class="passage-hint-chip">点击选词/双击查词 · 按住拖动直接画笔批注</span>
+            </div>
+            <article id="passageArticle" class="passage-article"></article>
+            <canvas id="passageCanvas" class="annotation-canvas"></canvas>
+          </div>
+        </section>
+
+        <!-- 中间：可自由拖拽自适应分栏分隔条 -->
+        <div id="paneResizer" class="pane-resizer" title="左右拖动自由调节分栏宽度"></div>
+
+        <!-- 右侧：放大版、上下居中、左右适度的答题卡片 + 专属加大批注工具栏 -->
+        <section id="rightPane" class="right-pane" aria-label="题目作答区">
+          <div class="question-scroll-area">
+            <div class="question-center-wrap">
+              <div id="questionCard" class="question-card">
+                <div id="questionNavRow" class="q-nav-row"></div>
+                <h2 id="questionStem" class="question-stem"></h2>
+                <div id="optionsList" class="options-list"></div>
+
+                <div class="question-micro-hint">
+                  <span>绿色箭头：轻点选答案 · 按住拖动直接画斜杠/打钩 · 右键/长按排除</span>
+                  <span>快捷键：V/B 智能笔 · H 荧光 · L 直线 · E 橡皮</span>
+                </div>
+
+                <div class="submit-actions-row">
+                  <button id="singleSubmitBtn" class="btn-secondary-pill" type="button">单题提交</button>
+                  <button id="submitAllBtn" class="btn-primary-pill" type="button">整篇提交 (0/5)</button>
+                </div>
+
+                <div id="feedbackSlot"></div>
+                <canvas id="questionCanvas" class="annotation-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 加大版悬浮批注工具栏（仅在答题侧底部显示） -->
+          <div class="right-toolbar-dock">
+            <div id="annotationDockCapsule" class="annotation-dock-capsule" role="toolbar" aria-label="手写批注工具栏">
+              <!-- 画笔颜色与粗细弹出条 -->
+              <div id="penStylePopover" class="pen-style-popover">
+                <span class="pen-pop-caption">拖动笔迹颜色与粗细（再次点击绿色箭头收起）</span>
+                <div class="pen-colors-row">
+                  <button type="button" class="pen-color-dot is-active" data-pen-color="#2563eb" style="background:#2563eb;" title="考研蓝"></button>
+                  <button type="button" class="pen-color-dot" data-pen-color="#16a34a" style="background:#16a34a;" title="标记绿"></button>
+                  <button type="button" class="pen-color-dot" data-pen-color="#dc2626" style="background:#dc2626;" title="纠错红"></button>
+                  <button type="button" class="pen-color-dot" data-pen-color="#f59e0b" style="background:#f59e0b;" title="重点黄"></button>
+                  <button type="button" class="pen-color-dot" data-pen-color="#181c24" style="background:#181c24;" title="深墨黑"></button>
+                </div>
+                <div class="pen-widths-row">
+                  <button type="button" class="pen-width-btn" data-pen-width="2" title="细笔迹"><span class="pen-width-dot" style="width:5px;height:5px;"></span></button>
+                  <button type="button" class="pen-width-btn is-active" data-pen-width="3" title="标准笔迹"><span class="pen-width-dot" style="width:8px;height:8px;"></span></button>
+                  <button type="button" class="pen-width-btn" data-pen-width="5" title="粗笔迹"><span class="pen-width-dot" style="width:12px;height:12px;"></span></button>
+                </div>
+              </div>
+
+              <!-- 展开态工具组 -->
+              <div id="annoToolsInner" style="display:inline-flex;align-items:center;gap:8px;">
+                <!-- 合二为一：绿色鼠标箭头（点击=选择，拖动=画笔） -->
+                <button type="button" class="anno-tool-btn is-smart-btn is-active" data-anno-tool="smart" title="智能合体模式（点击=选择，按住拖动=画笔；再次点击可调颜色/粗细）">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 3L5 19.5L9.4 15.3L12.8 21.5L15.4 20.1L12 13.9L18 13.9L5 3Z" fill="#22c55e" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="anno-tool-label">选/画笔</span>
+                </button>
+
+                <button type="button" class="anno-tool-btn" data-anno-tool="highlighter" title="荧光笔高亮 (H)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l-6 6v3h9l3-3"></path>
+                    <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path>
+                  </svg>
+                  <span class="anno-tool-label">荧光</span>
+                </button>
+
+                <button type="button" class="anno-tool-btn" data-anno-tool="line" title="直线下划线 (L)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="4" y1="20" x2="20" y2="4"></line>
+                  </svg>
+                  <span class="anno-tool-label">直线</span>
+                </button>
+
+                <button type="button" class="anno-tool-btn" data-anno-tool="eraser" title="矢量橡皮擦 (E)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20H7L3 16a1 1 0 0 1 0-1.41l9.59-9.59a2 2 0 0 1 2.82 0l5.59 5.59a2 2 0 0 1 0 2.82L14 20"></path>
+                  </svg>
+                  <span class="anno-tool-label">橡皮</span>
+                </button>
+
+                <span class="anno-divider"></span>
+
+                <button id="annoUndoBtn" type="button" class="anno-tool-btn" title="撤销 (Ctrl+Z)">
+                  <span id="annoUndoBadge" class="undo-badge is-zero">0</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 7v6h6"></path>
+                    <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+                  </svg>
+                  <span class="anno-tool-label">撤销</span>
+                </button>
+
+                <button id="annoRedoBtn" type="button" class="anno-tool-btn" title="重做 (Ctrl+Y)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 7v6h-6"></path>
+                    <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path>
+                  </svg>
+                  <span class="anno-tool-label">重做</span>
+                </button>
+
+                <button id="annoClearBtn" type="button" class="anno-tool-btn" title="清空当前题面批注">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path><path d="M14 11v6"></path>
+                  </svg>
+                  <span class="anno-tool-label">清空</span>
+                </button>
+
+                <button id="annoCollapseBtn" type="button" class="anno-tool-btn" title="收起批注栏">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                  <span class="anno-tool-label">收起</span>
+                </button>
+              </div>
+
+              <!-- 收起后的极简展开按钮 -->
+              <button id="annoExpandBtn" type="button" class="toolbar-pill-btn" style="display:none;border:none;background:transparent;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 3L5 19.5L9.4 15.3L12.8 21.5L15.4 20.1L12 13.9L18 13.9L5 3Z" fill="#22c55e" stroke="#15803d" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+                <span>展开批注工具栏</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3B. 整页精读模式 -->
+      <section id="intensivePage" class="intensive-page" aria-label="整页精读页面">
+        <div id="intensivePageContainer" class="intensive-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 划词/双击查词浮窗 -->
+  <div id="wordPopup" class="word-popup" role="dialog" aria-label="单词释义"></div>
+
+  <!-- 生词本弹窗 -->
+  <div id="vocabModalBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">我的考研生词本</h3>
+        <button id="closeVocabModalBtn" type="button" style="font-size:20px;color:var(--text-muted);padding:4px 8px;">✕</button>
+      </div>
+      <div id="vocabModalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="exportVocabBtn" type="button" class="btn-primary-pill">导出 TXT（兼容欧陆词典）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全功能自检测试报告弹窗 -->
+  <div id="testModalBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">v2 全功能自动化测试报告</h3>
+        <button id="closeTestModalBtn" type="button" style="font-size:20px;color:var(--text-muted);padding:4px 8px;">✕</button>
+      </div>
+      <div id="testModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 精读教练规格弹窗（逐句手术台的执行标准） -->
+  <div id="specModalBackdrop" class="modal-backdrop">
+    <div class="modal-card is-wide">
+      <div class="modal-header">
+        <h3 class="modal-title" id="specModalTitle">精读教练规格 · 四维体系 + 修剪法五步</h3>
+        <button id="closeSpecModalBtn" type="button" style="font-size:20px;color:var(--text-muted);padding:4px 8px;">✕</button>
+      </div>
+      <div id="specModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- 按依赖顺序加载（纯本地 file:// 双击即运行，无 CORS 问题） -->
+  <script src="js/data-dict.js"></script>
+  <script src="js/data-2021.js"></script>
+
+  <script src="js/data-exam-2010.js"></script>
+  <script src="js/data-exam-2011.js"></script>
+  <script src="js/data-exam-2012.js"></script>
+  <script src="js/data-exam-2013.js"></script>
+  <script src="js/data-exam-2014.js"></script>
+  <script src="js/data-exam-2015.js"></script>
+  <script src="js/data-exam-2016.js"></script>
+  <script src="js/data-exam-2017.js"></script>
+  <script src="js/data-exam-2018.js"></script>
+  <script src="js/data-exam-2019.js"></script>
+  <script src="js/data-exam-2020.js"></script>
+  <script src="js/data-exam-2022.js"></script>
+  <script src="js/data-exam-2023.js"></script>
+  <script src="js/data-exam-2024.js"></script>
+  <script src="js/data-exam-2025.js"></script>
+  <script src="js/data-exam-2026.js"></script>
+  <script src="js/data-lab-2021.js"></script>
+  <script src="js/data-lab-2021-r2.js"></script>
+  <script src="js/data-lab-2021-r3.js"></script>
+  <script src="js/data-lab-2021-r4.js"></script>
+  <script src="js/data-verb-2021.js"></script>
+<!-- intensive-data:start -->
+  <script src="js/data-lab-2014.js"></script>
+  <script src="js/data-verb-2014.js"></script>
+  <script src="js/data-lab-2015.js"></script>
+  <script src="js/data-verb-2015.js"></script>
+  <script src="js/data-lab-2016.js"></script>
+  <script src="js/data-verb-2016.js"></script>
+  <script src="js/data-lab-2017.js"></script>
+  <script src="js/data-verb-2017.js"></script>
+  <script src="js/data-lab-2018.js"></script>
+  <script src="js/data-verb-2018.js"></script>
+  <script src="js/data-lab-2019.js"></script>
+  <script src="js/data-verb-2019.js"></script>
+  <script src="js/data-lab-2020.js"></script>
+  <script src="js/data-verb-2020.js"></script>
+  <script src="js/data-lab-2022.js"></script>
+  <script src="js/data-verb-2022.js"></script>
+  <script src="js/data-lab-2023.js"></script>
+  <script src="js/data-verb-2023.js"></script>
+  <script src="js/data-lab-2024.js"></script>
+  <script src="js/data-verb-2024.js"></script>
+  <script src="js/data-lab-2025.js"></script>
+  <script src="js/data-verb-2025.js"></script>
+  <script src="js/data-lab-2026.js"></script>
+  <script src="js/data-verb-2026.js"></script>
+  <!-- intensive-data:end -->
+  <script src="js/data.js"></script>
+  <script src="js/coach-spec.js"></script>
+  <script src="js/dictionary.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/intensive.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/selftest.js"></script>
+</body>
+</html>

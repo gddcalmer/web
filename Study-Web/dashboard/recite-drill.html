@@ -1,0 +1,296 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作文默写练习</title><style>
+*{box-sizing:border-box}
+body{--mw:1020px;--fs:1;--ff:Georgia,"Times New Roman",serif;margin:0;background:#f6f8fa;color:#1f2328;font:16px/1.6 "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 20px;background:rgba(255,255,255,.96);border-bottom:1px solid #d8dee4}
+header h1{font-size:19px;margin:0}header a{color:#0969da;text-decoration:none;font-size:14px}
+button,select{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;color:#1f2328;cursor:pointer}
+button:hover{background:#eaeef2}button.pri{background:#1f883d;border-color:#1a7f37;color:#fff}button.pri:hover{background:#1a7f37}
+label.tg{font-size:13px;color:#59636e;cursor:pointer;user-select:none}
+.tabs{display:inline-flex;border:1px solid #d0d7de;border-radius:8px;overflow:hidden}
+.tabs .tab{border:0;border-radius:0;padding:5px 16px;font-size:15px;font-weight:700;background:#fff;color:#59636e}
+.tabs .tab+.tab{border-left:1px solid #d0d7de}.tabs .tab small{font-weight:400;font-size:12px}
+.tabs .tab.small.on{background:#cf222e;color:#fff}.tabs .tab.big.on{background:#0969da;color:#fff}
+#today{font-weight:700;padding:2px 10px;border-radius:8px;background:#fff8c5;border:1px solid #d4a72c;font-size:14px}
+nav.gs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px 0;max-width:var(--mw);margin:0 auto}
+nav.gs a{padding:2px 10px;border-radius:14px;border:1px solid #d0d7de;background:#fff;color:#1f2328;text-decoration:none;font-size:13px}
+nav.gs a.small{border-left:4px solid #cf222e}nav.gs a.big{border-left:4px solid #0969da}nav.gs a.on{background:#fff8c5;border-color:#d4a72c}
+nav.gs a .dn{color:#1a7f37;font-weight:700}
+.how{max-width:var(--mw);margin:8px auto 0;padding:0 20px;color:#59636e;font-size:13px}
+#sumw{max-width:var(--mw);margin:10px auto 0;padding:8px 14px;background:#fff;border:1px solid #d8dee4;border-radius:10px;font-size:14px;display:flex;gap:14px;align-items:flex-start}
+#sum{flex:1;padding-top:7px}
+#sum ul{margin:4px 0 0;padding-left:20px}#sum a{color:#cf222e;text-decoration:none}
+main{max-width:var(--mw);margin:0 auto;padding:12px 20px 60px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col h2{margin:0 0 8px;padding:4px 12px;border-radius:8px;font-size:calc(16px*var(--fs));background:#ffebe9;color:#a40e26;position:sticky;top:var(--hh,52px);z-index:2}
+.col h2 small{font-weight:400;font-size:calc(12px*var(--fs));color:#59636e}.col .none{color:#59636e;font-size:calc(13px*var(--fs));padding:0 12px}
+.col .g{padding:8px 10px 10px}.col .g h3{font-size:calc(15px*var(--fs))}.col textarea{font-size:calc(16px*var(--fs))}
+.cols.big2{grid-template-columns:repeat(2,minmax(0,1fr))}.col.bc h2{background:#ddf4ff;color:#0550ae}
+@media(max-width:1100px){.cols,.cols.big2{grid-template-columns:1fr}.col h2{position:static}}
+.g{background:#fff;border:1px solid #d8dee4;border-left:6px solid var(--c);border-radius:12px;padding:10px 16px 14px;margin-bottom:16px}
+.g.small{--c:#cf222e}.g.big{--c:#0969da}.g.on{box-shadow:0 0 0 3px #d4a72c}
+.g h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px;font-size:calc(17px*var(--fs))}
+button.playing{background:#dafbe1!important;border-color:#1a7f37!important}button.paused{background:#fff8c5!important;border-color:#d4a72c!important}
+.g h3 small{font-weight:400;color:#59636e;font-size:calc(13px*var(--fs))}.g h3 .sp1{flex:1}
+.gid{display:inline-block;min-width:34px;text-align:center;padding:0 8px;border-radius:6px;background:var(--c);color:#fff}
+.prog{font-size:calc(13px*var(--fs));font-weight:400;color:#1a7f37}
+.pr{margin:12px 0 4px;padding:2px 10px;border-radius:6px;font-weight:700;font-size:calc(14px*var(--fs));border-left:4px solid var(--pc);background:var(--pb);color:var(--pc)}
+.p1{--pc:#0550ae;--pb:#ddf4ff}.p2{--pc:#1a7f37;--pb:#dafbe1}.p3{--pc:#8250df;--pb:#fbefff}.p4{--pc:#bc4c00;--pb:#fff1e5}
+.it{padding:8px 10px;margin:6px 0;border-radius:8px;border:1px solid #eaeef2}
+.it.ok{border-color:#1a7f37;background:#f3fbf5}.it.bad{border-color:#cf222e;background:#fff8f7}
+.pq{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pq b{flex:none;color:#fff;background:#8c959f;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:calc(12px*var(--fs))}
+.zh{font-size:calc(16px*var(--fs))}.zh .sl{color:#9a6700;font-weight:600}
+body.dict .zh{filter:blur(6px);cursor:pointer}body.dict .zh:hover{filter:none}
+.fn{padding:0 8px;border-radius:10px;background:#dafbe1;color:#1a7f37;font-size:calc(12px*var(--fs))}
+.wc{color:#cf222e;font-weight:700;font-size:calc(12px*var(--fs))}
+textarea{display:block;width:100%;margin:6px 0 4px;padding:6px 10px;border:1px solid #d0d7de;border-radius:6px;resize:none;overflow:hidden;
+ font:calc(17px*var(--fs))/1.5 var(--ff);background:#fff}
+textarea:focus{outline:2px solid #0969da;border-color:#0969da}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bar button{font-size:calc(12px*var(--fs));padding:1px 8px}
+.res{font-size:calc(13px*var(--fs));font-weight:600}.res.ok{color:#1a7f37}.res.bad{color:#cf222e}
+.diff{margin:6px 0 0;font:calc(17px*var(--fs))/1.9 var(--ff)}
+.diff del{color:#cf222e;text-decoration:line-through;background:#ffebe9;padding:0 2px;border-radius:3px}
+.diff ins{color:#1a7f37;text-decoration:none;background:#dafbe1;padding:0 2px;border-radius:3px;font-weight:700}
+.diff ins.miss::before{content:"^";color:#cf222e}
+.diff .fill{background:#fff8c5;border-bottom:2px solid #d4a72c;padding:0 2px}.diff sup,.ansb sup{color:#9a6700;font:600 calc(11px*var(--fs)) sans-serif}
+.diff .empty{color:#cf222e;font-weight:700}
+.cats{font-size:calc(12px*var(--fs));color:#59636e;margin-top:2px}.cats span{display:inline-block;margin-right:6px;padding:0 6px;border-radius:8px;background:#ffebe9;color:#cf222e}
+.ansb{margin:6px 0 0;padding:4px 10px;border-left:3px solid #d4a72c;background:#fffdf5;font:calc(17px*var(--fs))/1.6 var(--ff);color:#0a3069}
+.ansb .slot{background:#fff8c5;border-radius:4px;padding:0 3px;color:#9a6700;font-weight:700}
+.ansb .src{font:calc(12px*var(--fs)) sans-serif;color:#59636e}
+.hintb{margin:6px 0 0;padding-left:22px;font-size:calc(14px*var(--fs));color:#1f2328}.hintb li:last-child:not(:only-child){color:#bc4c00}
+.vw{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;padding:2px 10px;border:1px dashed #d0d7de;border-radius:8px;font-size:13px;color:#59636e}
+.vw input[type=range],.tg input[type=range]{width:110px;vertical-align:middle}.vw output{display:inline-block;color:#1f2328;font-weight:600}
+input.num{width:62px;padding:2px 4px;border:1px solid #d0d7de;border-radius:6px;font:600 13px/1.4 inherit;color:#1f2328;text-align:right}input.num:focus{outline:2px solid #0969da;border-color:#0969da}
+.vw b{color:#1f2328}
+a.errbtn{flex:none;padding:8px 18px;border:2px solid #cf222e;border-radius:8px;background:#ffebe9;color:#a40e26!important;font-size:17px;font-weight:700;text-decoration:none}a.errbtn:hover{background:#ffd8d3}
+button.allbtn{flex:none;padding:8px 18px;border:2px solid #9a6700;border-radius:8px;background:#fff8c5;color:#7d4e00;font-size:17px;font-weight:700;cursor:pointer}button.allbtn:hover{background:#ffec99}
+[hidden]{display:none!important}
+</style></head><body><header><h1>⌨️ 作文默写练习</h1><span id="today"></span><span class="tabs"><button class="tab small" data-t="small">✉️ 小作文 <small></small></button><button class="tab big" data-t="big">📊 大作文 <small></small></button></span><button id="onlyToday">只看今天</button><span class="vw" title="小作文、大作文各记各的"><b id="vwt"></b>宽度 <input type="range" id="vwW" min="700" max="2400" step="20"><input type="number" class="num" id="vwWn" min="700" max="2400" step="20" title="700–2400，填 2400 = 满屏">px<output id="vwWo"></output>字号 <input type="range" id="vwF" min="0.8" max="1.6" step="0.05"><input type="number" class="num" id="vwFn" min="80" max="160" step="5" title="80–160">%英文字体 <select id="vwFF"><option value="g">Georgia</option><option value="t">Times New Roman</option><option value="a">Arial</option><option value="c">Consolas（等宽）</option></select><button id="vwR">重置</button></span><label class="tg"><input type="checkbox" id="dict"> 听写模式（中文模糊，先听再写）</label><label class="tg">语速 <input type="range" id="rateR" min="0.5" max="2" step="0.05" value="1"><input type="number" class="num" id="rate" min="0.5" max="2" step="0.05" value="1" title="0.5–2">倍</label><label class="tg">声音 <select id="voice"></select></label><a href="recite.html">默写卡（左右并列）→</a></header><nav class="gs" id="gs"></nav><div id="sumw"><a href="essay-errors.html" class="errbtn">📝 作文批改错误</a><button type="button" id="showall" class="allbtn">👁 显示全部答案</button><div id="sum"></div></div><main id="main"><p id="empty" class="how" hidden>这一类今天没有默写安排，点「显示全部」看全部组。</p></main><script type="application/json" id="data">{"groups": [{"id": "A", "name": "小作文·卡A 邀请", "start": "11/16", "small": true, "items": [{"k": "A-1", "n": 1, "root": "首段", "sub": "", "func": "叙旧开头（写给熟人）", "zh": "我很高兴回想起【①那段时间】，那时我【②当时的经历】。", "sent": "I am quite glad to recall ___ when I ___.", "base": 0, "hint": ["① 过去一段时间（带 the） — 例：the past year / the summer holiday", "② 过去式短语（当时的经历） — 例：studied in your country and lived in your house / worked with you in the Student Union", "⚠ 只写给熟人；收信人是陌生人或机构时删掉这句。②用过去式。叙旧后直接接 I am writing to …，邀请信不加 However。"], "ex": ["the past year", "studied in your country and lived in your house"], "src": "CD 信（I'm 改 I am，正式信不缩写；辞职信 `I am very pleased to recall the past two months when I worked as …` 同型）"}, {"k": "A-2", "n": 2, "root": "首段", "sub": "", "func": "邀约 + 介绍（个人名义，2025 型）", "zh": "我写信是想介绍我策划的【③活动名】并邀请你参加。", "sent": "I am writing to introduce ___ I am planning and to invite you to take part in it.", "base": 2, "hint": ["③ 活动 / 剧目全名（单数） — 例：a short play / an English speech contest", "⚠ invite you to take part in it 中的 it 就指这个活动。代表组织写信时，把 I am planning 换成 organized by the ___（填组织名）。"], "ex": ["a short play"], "src": "手写 2025（11/17 批改稿）"}, {"k": "A-3", "n": 3, "root": "二段", "sub": "", "func": "强调句致谢（二段第一句）", "zh": "正是你的大力帮助让我在【①地点】度过了一段舒适而充实的时光，对此我格外感激。", "sent": "It was your tremendous help that enabled me to enjoy a comfortable and fruitful stay in ___, for which I am particularly grateful.", "base": 0, "hint": ["① 国家 / 城市名（不加 the） — 例：China / Shanghai", "⚠ 强调句 It was … that …，that 不能省；for which 引出感激，别改成 because。和首段叙旧句配套，写给陌生人时不用。"], "ex": ["China"], "src": "CD 信（从卡 B1 移来，B1 原句降为备查）"}, {"k": "A-4", "n": 4, "root": "二段", "sub": "", "func": "时间地点时长（线下）", "zh": "活动定于【③日期】【②钟点】在【④地点】开始，约持续【⑤时长】。", "sent": "The festival is scheduled to start at ___ on ___ in ___ and last about ___.", "base": 1, "hint": ["② 钟点 — 例：7 p.m. / 9 a.m.", "③ 日期 — 例：next Saturday / May 20", "④ 地点，带 the — 例：the school auditorium / the Student Center", "⑤ 时长 — 例：two hours / half a day", "⚠ 主语 The festival 要换成本题的活动名词（The play / The contest / The lecture）。"], "ex": ["7 p.m.", "next Saturday", "the school auditorium", "two hours"], "src": "实训10"}, {"k": "A-5", "n": 5, "root": "二段", "sub": "", "func": "活动内容（丰富多样）", "zh": "活动设有种类丰富的【⑥内容】。", "sent": "It features a rich variety of ___.", "base": 5, "hint": ["⑥ 可数名词复数，且内容确实多样 — 例：local snacks / performances and games", "⚠ 活动只有一项内容（如一部小说改编的短剧）时不用这句，改写成 It features ___ such as ___。"], "ex": ["local snacks"], "src": "实训10"}, {"k": "A-6", "n": 6, "root": "二段", "sub": "", "func": "邀请 + 对方好处", "zh": "如果你能参加，我将不胜感激，因为这能让你有机会【⑦好处1】和【⑧好处2】。", "sent": "I would be grateful if you could attend, since it offers you opportunities to ___ and ___.", "base": 6, "hint": ["⑦ 动词原形短语（对方的好处 1） — 例：make new friends / practice your Chinese", "⑧ 动词原形短语（对方的好处 2） — 例：experience Chinese culture / show your talents", "⚠ attend 只是出席。题干要「参加 / 参演」时把 attend 换成 join us / join our cast / take part in it。"], "ex": ["make new friends", "experience Chinese culture"], "src": "实训9"}, {"k": "A-7", "n": 7, "root": "末段", "sub": "", "func": "结尾（欢迎提问）", "zh": "如果你有任何问题，请告诉我。", "sent": "Please let me know if you have any questions.", "base": 0, "hint": ["⚠ 中性结尾，任何收信人都能用；接在「期待参与」句前或后均可。"], "ex": [], "src": "实训9"}, {"k": "A-8", "n": 8, "root": "末段", "sub": "", "func": "结尾（期待回复）", "zh": "最后，期待你尽早回复。", "sent": "Finally, I am looking forward to your reply at your earliest convenience.", "base": 0, "hint": ["⚠ 批改稿原句没有 favorable；想加写成 your favorable reply（语法没问题，但没经过批改）。邀请信也可换成 I am looking forward to your participation."], "ex": [], "src": "资助信（批改稿无 `favorable`；邀请信也可收在 `your participation`，2025 短剧信）"}]}, {"id": "D", "name": "大作文·描述段", "start": "11/18", "small": false, "items": [{"k": "D-1", "n": 1, "root": "首段", "sub": "开头二选一", "func": "通用（柱 / 条形 / 折线 / 饼 / 表，单系列、双系列都能用）", "zh": "【①图型】中的数据揭示了有关【③主题词】的显著【②变化／差异】。", "sent": "The figures in the ___ reveal notable ___ concerning ___.", "base": 0, "hint": ["① 图型 — 例：bar chart / pie chart", "② 动态图填 changes，静态图填 differences — 例：changes / differences", "③ 主题词（名词短语） — 例：the ways college students spend their leisure time / the number of museum visits", "⚠ 有年份、看趋势填 changes；比较、占比填 differences。figures 是复数，谓语用 reveal；concerning 后只接名词短语。"], "ex": ["bar chart", "changes", "the ways college students spend their leisure time"], "src": "大作文一页纸（模版部分） · 满分版本 / 第一段总起（11/28 替换原柱图 ★ 句：原句写死 `between … from … to …`，单系列、无年份图用不了）"}, {"k": "D-2", "n": 2, "root": "首段", "sub": "开头二选一", "func": "饼图", "zh": "这是一张饼图，清楚地说明了【①图的主题】。具体来说，【②数值】%的受访者【③做某事】。", "sent": "This is a pie chart, clearly illustrating ___. To be specific, ___% of the respondents ___.", "base": 0, "hint": ["① 图的主题（名词短语） — 例：the purposes of online reading among college students / the factors consumers consider when choosing a restaurant", "② 最大项数值（不带 %） — 例：45 / 38", "③ 受访者的动作（动词短语，与数值对应） — 例：read online to keep up with current affairs / attach importance to food safety", "⚠ 消费类饼图（2015 春节花销）才写 ___% of the money was spent on ___；其余年份一律用 respondents + 动作。"], "ex": ["the purposes of online reading among college students", "45", "read online to keep up with current affairs"], "src": "改自实训 2 批改句（原句 money is spent on 只适用消费类）"}, {"k": "D-3", "n": 3, "root": "首段", "sub": "开头二选一", "func": "折线图", "zh": "这是一张折线图，清楚地说明了【①主题】从【②起始年份】到【③结束年份】的变化。具体来说，【④首个指标】稳步上升，从【⑤起点】到【⑥终点】，而【⑦第二个指标】也呈现相似趋势。", "sent": "This is a line chart, clearly illustrating the changes in ___ from ___ to ___. To be specific, ___ rose steadily from ___ to ___, while ___ followed a similar trend.", "base": 0, "hint": ["① 图的主题（名词短语） — 例：the number of museums and museum visitors / the health literacy level of Chinese residents", "② 起始年份 — 例：2013 / 2012", "③ 结束年份 — 例：2015 / 2021", "④ 首个指标 — 例：the number of museums / the percentage of urban residents", "⑤ 起点数值 — 例：4165 / 8.80", "⑥ 终点数值 — 例：4692 / 25.40", "⑦ 第二个指标 — 例：the number of visitors / the percentage of rural residents", "⚠ 单线图（2023 健康素养）删掉 while ___ followed a similar trend，只留一条线；两条线单位不同（2017）要换算统一单位，不能把 6378 直接写成人次。"], "ex": ["the number of museums and museum visitors", "2013", "2015", "the number of museums", "4165", "4692", "the number of visitors"], "src": "2017 大作文（原句缺谓语，已改；单线图删 while 半句）"}, {"k": "D-4", "n": 4, "root": "首段", "sub": "数据", "func": "最大项 + 倍数（饼）", "zh": "【①最大项】占比最大，是其他任何一项的两倍。", "sent": "___ accounts for the largest proportion, twice that of any other item.", "base": 0, "hint": ["① 最大项（名词） — 例：Food / Online reading", "⚠ twice that of any other item 只在最大项确实是其余每一项的 2 倍以上时写，否则删掉后半句；三倍写 three times that of。"], "ex": ["Food"], "src": "改自实训 2 批改句（原句 is the largest proportion 搭配错）"}, {"k": "D-5", "n": 5, "root": "首段", "sub": "数据", "func": "暴涨 + 倍数对比（柱/条形）", "zh": "【②指标】在【③组或地区】从【④起点】猛增到约【⑤终点】，是【⑦对比组】的【⑥倍数】。", "sent": "The ___ in ___ soared from ___ to roughly ___, more than ___ the figure for ___.", "base": 1, "hint": ["② 指标（名词，与图对应） — 例：number of mobile phone subscriptions / business volume of express delivery", "③ 组 / 地区 — 例：developing countries / rural areas", "④ 起点数值 — 例：2 billion / 12 billion", "⑤ 终点数值 — 例：4 billion / 30 billion", "⑥ 倍数（twice / three times / almost four times） — 例：more than twice / nearly three times", "⑦ 对比组 — 例：developed countries / urban areas", "⚠ 倍数按图上真实数据算，不许写死 three times；指标名词要在首句已经出现过一次，避免不知道 in __ 指什么。中文里 ⑤⑥ 与英文顺序相反（英文先说倍数、再说对比组），对照时按编号认，不要按位置。"], "ex": ["number of mobile phone subscriptions", "developing countries", "2 billion", "4 billion", "more than twice", "developed countries"], "src": "改自精讲 1 批改句（主语、倍数都做槽位）"}, {"k": "D-6", "n": 6, "root": "首段", "sub": "数据", "func": "两个系列的对比", "zh": "相比之下，【⑧另一组的变化（完整句）】。", "sent": "By contrast, ___.", "base": 7, "hint": ["⑧ 完整句：另一组的变化 — 例：the figure for rural areas only rose slightly from 5% to 8% / the share of paper books dropped to 30%", "⚠ 双系列图两组都要写。"], "ex": ["the figure for rural areas only rose slightly from 5% to 8%"], "src": "精讲 1"}, {"k": "D-7", "n": 7, "root": "首段", "sub": "数据", "func": "下降 + 差值", "zh": "【⑨主体】从【⑩起点】%降到【⑪终点】%，下降了【⑫差值】个百分点。", "sent": "___ fell from ___ to ___, a drop of ___ percentage points.", "base": 8, "hint": ["⑨ 主体 / 项目（名词短语） — 例：the share of Japanese-brand cars / the percentage of graduates entering the workforce", "⑩ 起点数值 — 例：35 / 68.1", "⑪ 终点数值 — 例：25 / 60.7", "⑫ 百分点差值 — 例：10 / 7.4", "⚠ 百分比之差写 percentage points，不写 %；起点终点带不带 % 前后要一致。"], "ex": ["the share of Japanese-brand cars", "35", "25", "10"], "src": "改自实训 1 批改句（原句无主语、无槽位）"}]}, {"id": "B", "name": "小作文·卡B 告知道歉", "start": "11/20", "small": true, "items": [{"k": "B-1", "n": 1, "root": "首段", "sub": "二选一", "func": "目的（告知）", "zh": "我写信是想告知你，我决定【①做某事】。", "sent": "I am writing to inform you of my decision to ___.", "base": 0, "hint": ["① 动词原形短语 — 例：leave the company at the end of this month / withdraw from the volunteer program"], "ex": ["leave the company at the end of this month"], "src": "辞职信"}, {"k": "B-2", "n": 2, "root": "首段", "sub": "二选一", "func": "目的（道歉）", "zh": "我写信是为【①事由】向你道歉。", "sent": "I am writing to apologize for ___.", "base": 0, "hint": ["① 名词或动名词短语 — 例：not returning your book on time / missing our appointment yesterday"], "ex": ["not returning your book on time"], "src": "CD 信（I'm 改 I am，正式信不缩写）"}, {"k": "B-3", "n": 3, "root": "首段", "sub": "", "func": "取消计划（2018 型）", "zh": "我别无选择，只好取消【①原计划】的安排。", "sent": "I have no choice but to cancel my plan to ___.", "base": 0, "hint": ["① 原计划做的事（动词短语） — 例：visit you next week / attend the conference", "⚠ 2018 官方题：取消拜访 + 解释 + 建议改约。后面必须接原因句（模板2 说明忙碌）和建议改约句，否则漏任务点。"], "ex": ["visit you next week"], "src": "2018 小作文"}, {"k": "B-4", "n": 4, "root": "二段", "sub": "", "func": "说明经过", "zh": "我太粗心了，直到【②时间或事件】才【①发现某事】。", "sent": "I was so careless that I did not ___ until ___.", "base": 0, "hint": ["① 动词原形短语 — 例：notice the scratch on the CD / realize the book was damaged", "② 时间或事件 — 例：I got home / this morning"], "ex": ["notice the scratch on the CD", "I got home"], "src": "CD 信"}, {"k": "B-5", "n": 5, "root": "二段", "sub": "", "func": "说自己的决定，代替 deem", "zh": "因此，我认为我最好【③做某事】。", "sent": "Therefore, I think it is better for me to ___.", "base": 2, "hint": ["③ 动词原形短语 — 例：choose the morning class / accept the offer"], "ex": ["choose the morning class"], "src": "批改记录"}, {"k": "B-6", "n": 6, "root": "末段", "sub": "", "func": "道歉 + 理由", "zh": "对于【①某事】可能造成的任何不便，我深表歉意。", "sent": "I sincerely apologize for any inconvenience ___ may cause.", "base": 0, "hint": ["① 名词短语，作 cause 的主语 — 例：my absence / the delay"], "ex": ["my absence"], "src": "辞职信"}, {"k": "B-7", "n": 7, "root": "末段", "sub": "", "func": "结尾", "zh": "期待收到你的回复。", "sent": "I am looking forward to hearing from you.", "base": 1, "hint": [], "ex": [], "src": "批改记录"}]}, {"id": "B2", "name": "小作文·卡B2 邀请·感谢", "start": "11/22", "small": true, "items": [{"k": "B2-1", "n": 1, "root": "首段", "sub": "", "func": "接受邀请 + 介绍要点（2017/2023）", "zh": "我很高兴收到你的邀请，写信是为了接受邀请并介绍【①讲座名】的要点。", "sent": "I am pleased to receive your invitation, and I am writing to accept it and introduce the key points of ___.", "base": 0, "hint": ["① 讲座名 / 活动名（名词短语） — 例：Chinese culture / the history of the Tang Dynasty", "⚠ 2017 与 2023 题干相同，可直接套；接受邀请要落在 writing to accept it，不能只写 pleased to receive。"], "ex": ["Chinese culture"], "src": "2017 小作文"}, {"k": "B2-2", "n": 2, "root": "首段", "sub": "", "func": "感谢祝贺 + 给建议（2016）", "zh": "非常感谢你的祝贺。写信是想就【②对象】给你一些建议。", "sent": "Thank you very much for your congratulations. I am writing to share some advice on ___.", "base": 1, "hint": ["② 建议的对象（名词短语或动名词） — 例：improving my translation skills / my college life", "⚠ 2011 祝贺 + 建议大学生活、2016 感谢 + 翻译建议 都用这一对；第二句的 advice 用 some 不用 my（对方还没听你说）。"], "ex": ["improving my translation skills"], "src": "2016 小作文"}, {"k": "B2-3", "n": 3, "root": "二段", "sub": "", "func": "介绍价值 + 对方好处（2023 型）", "zh": "【①活动名】会带给你【②好处1】，激发你对【③对象】的热情，并帮助你【④做某事】。", "sent": "___ will bring you ___, inspire your enthusiasm for ___ and help you ___.", "base": 0, "hint": ["① 本题的活动 / 事物（单数名词） — 例：The lecture / The trip", "② 好处 1（名词短语） — 例：a wealth of knowledge / much pleasure", "③ 对象（名词） — 例：traditional culture / Chinese history", "④ 好处 2（动词原形短语） — 例：make more friends / relax after work", "⚠ 三个动词 bring / inspire / help 共用同一个主语，主语必须在第一个 ___ 写出；bring 后接双宾语，先说人再说物才用 bring you ___。"], "ex": ["The lecture", "a wealth of knowledge", "traditional culture", "make more friends"], "src": "小作文 2014、2016、2017"}, {"k": "B2-4", "n": 4, "root": "末段", "sub": "二选一", "func": "感谢 + 期待结尾（2017/2010）", "zh": "感谢你的邀请，期待【①做某事】。", "sent": "I am grateful for your invitation and look forward to ___.", "base": 0, "hint": ["① 动名词短语（与题干的情景一致） — 例：meeting you in Beijing / attending your lecture", "⚠ 2010 感谢接待、2017/2023 邀请信通用；空里必须是动名词，不能填原形或从句。"], "ex": ["meeting you in Beijing"], "src": "2017 小作文"}, {"k": "B2-5", "n": 5, "root": "末段", "sub": "二选一", "func": "建议结尾（2016）", "zh": "我确信，如果你【①做某事】，你就会【②结果】。", "sent": "I am convinced that if you ___, you will ___.", "base": 0, "hint": ["① 对方要做的事（动词原形短语） — 例：follow these suggestions / join our club", "② 结果（完整主谓，主语用 you） — 例：you will benefit a lot / you will make rapid progress", "⚠ 条件句里 if 从句用一般现在时、主句用 will；第二空是完整句，别只填名词。"], "ex": ["follow these suggestions", "you will benefit a lot"], "src": "2016 小作文"}]}, {"id": "R1", "name": "大作文·原因段／结尾段（1/2）", "start": "11/24", "small": false, "items": [{"k": "R1-1", "n": 1, "root": "二段", "sub": "原因", "func": "引出原因", "zh": "这些数据看来与【①大背景】有关，但是什么导致了【②图中的现象】呢？", "sent": "Such statistics, apparently, can be associated with ___, but what has led to ___?", "base": 0, "hint": ["① 大背景（名词短语） — 例：the rapid development of the Internet / rising living standards", "② 图中的现象（名词短语） — 例：the sharp rise in online reading / the gap between urban and rural areas", "⚠ what 作主语，谓语用单数 has led to，不写 have led to / result in（2017 原稿就错在这）；apparently 是「看来」，表示推测，不要换成 obviously / clearly。"], "ex": ["the rapid development of the Internet", "the sharp rise in online reading"], "src": "手写大作文-2017（原稿 `what result in` 谓语不一致，改 `has led to`；11/28 升为 ★）"}, {"k": "R1-2", "n": 2, "root": "二段", "sub": "原因", "func": "第一点", "zh": "一方面，【③新事物】的特点是【④特点】，这使【⑤人群】能够【⑥做某事】。", "sent": "For one thing, ___ is characterized by ___, which has enabled ___ to ___.", "base": 2, "hint": ["③ 主语（新方式 / 新事物） — 例：online learning / mobile payment", "④ 特点（名词） — 例：flexibility / speed and safety", "⑤ 人群 — 例：students / consumers", "⑥ 动词原形短语 — 例：study at their own pace / pay without carrying cash", "⚠ characterized by 只写特点，不写「功能丰富」。原因是推测，不加 directly / certainly。"], "ex": ["online learning", "flexibility", "students", "study at their own pace"], "src": "实训 1、精讲 1"}, {"k": "R1-3", "n": 3, "root": "二段", "sub": "原因", "func": "第二点", "zh": "另一方面，与【⑦对比组1】相比，【⑧对比组2】有【⑨差别】。", "sent": "For another, compared with ___, ___ have ___.", "base": 6, "hint": ["⑦ 对比组 1（图里真有） — 例：freshmen / rural residents", "⑧ 对比组 2（图里真有） — 例：seniors / urban residents", "⑨ 差别（动词宾语） — 例：more pressure to find jobs / easier access to museums", "⚠ compared with 两端必须都是图里的组。"], "ex": ["freshmen", "seniors", "more pressure to find jobs"], "src": "精讲 2（比较对象必须真实存在）"}, {"k": "R1-4", "n": 4, "root": "二段", "sub": "原因", "func": "把因果连起来", "zh": "【⑩原因（完整句）】，这就解释了为什么【⑪图中一处差异（完整句）】。", "sent": "___, which explains why ___.", "base": 9, "hint": ["⑩ 完整句：原因 — 例：Seniors have more free time / Online books are cheaper", "⑪ 完整句：对应图中一处差异 — 例：their share is the highest / online reading has surged", "⚠ 后半句必须指向图里的某个数字或差距。"], "ex": ["Seniors have more free time", "their share is the highest"], "src": "精讲 2、实训 2、手写大作文-2017（`which explains why the number of visitors surged`）"}, {"k": "R1-5", "n": 5, "root": "二段", "sub": "原因", "func": "举例（原因段加一个支撑）", "zh": "一个例子是【⑫主体】，在那里【⑬具体情况】。", "sent": "A case in point is ___, where ___.", "base": 11, "hint": ["⑫ 主体（名词短语，图里出现过的人 / 群体 / 地方） — 例：senior citizens / rural students", "⑬ 完整句：那里的具体情况 — 例：they have far more free time / few of them own a computer", "⚠ 接在 For one thing 之后当第二个支撑；where 后面必须是完整句，不能只接名词。"], "ex": ["senior citizens", "they have far more free time"], "src": "精讲 1"}]}, {"id": "R2", "name": "大作文·原因段／结尾段（2/2）", "start": "11/26", "small": false, "items": [{"k": "R2-1", "n": 1, "root": "三段", "sub": "二选一", "func": "机构型 · 两句版（政府／学校／企业通用）", "zh": "【①机构】有必要继续支持【②对象】。此外，【③另一主体】应制定全面的策略来【④做某事】。", "sent": "It is essential for ___ to continue to support ___. In addition, ___ should work out comprehensive strategies to ___.", "base": 0, "hint": ["① 该负责的机构 / 主体（题里最相关的一个，不一定是政府） — 例：the government / university authorities", "② 继续支持的对象（名词短语） — 例：public museums / rural education", "③ 另一个主体（名词短语） — 例：museum administrators / colleges", "④ 动词原形短语，回到图表话题 — 例：enhance the service / improve teaching quality", "⚠ 两句共约 30 词，末段词数靠这句撑；第一句别照抄 government，题目与政府无关时换成 university authorities / companies / we。"], "ex": ["the government", "public museums", "museum administrators", "enhance the service"], "src": "2017 大作文（补足末段词数）；精讲 2 同构"}, {"k": "R2-2", "n": 2, "root": "三段", "sub": "二选一", "func": "机构型 · Accordingly 版（图里有具体问题或具体群体）", "zh": "因此，【①机构】应更多关注【②对象】这类问题，例如【③具体问题】。此外，他们必须出台综合策略来【④目的】。", "sent": "Accordingly, ___ should pay more attention to ___ such as ___. In addition, it is imperative for them to work out comprehensive strategies to ___.", "base": 0, "hint": ["① 机构 / 群体（复数） — 例：the government / local authorities", "② 对象（名词） — 例：the problems of air pollution / students' mental health", "③ 具体问题（名词短语，2–3 个并列） — 例：traffic congestion and housing prices / anxiety and sleeplessness", "④ 目的（动词原形短语） — 例：narrow the gap between urban and rural areas / improve the service", "⚠ Accordingly 承接上一段的因果；两句必须一起写（这是末段的最小完整单位），In addition 后才是建议落点。such as 后面只接名词短语，不接完整句。"], "ex": ["the government", "the problems of air pollution", "traffic congestion and housing prices", "narrow the gap between urban and rural areas"], "src": "2014 尾段 A ＋ 实训 1（11/28 去禁用词：`are supposed to` → `should`，`advisable` → `imperative`）"}, {"k": "R2-3", "n": 3, "root": "三段", "sub": "二选一", "func": "个人型 · 决策（选择类图：毕业去向、行业、消费）", "zh": "作为一个正在备考【①】的大四学生，我认为【②选择】是明智的，这会给我带来【③好处】，激发我对【④】的热情，并开阔我的眼界。", "sent": "As a senior preparing for ___, I believe it is wise to ___, which will bring me ___, arouse my enthusiasm for ___ and broaden my horizons.", "base": 0, "hint": ["① 考试 / 阶段（名词短语） — 例：the national postgraduate entrance examination / the final examination", "② 选择（动词原形短语） — 例：stick to my choice / work in a big city", "③ 直接好处（名词短语） — 例：better employment opportunities / a decent income", "④ 对象（名词） — 例：academic research / my profession", "⚠ which 指代前面整个选择，从句里 bring / arouse / broaden 三个动词共用 which；broader horizons 用复数。用于选择类图（毕业去向、就业、消费），不用于「锻炼方式」这类偏好图。"], "ex": ["the national postgraduate entrance examination", "stick to my choice", "better employment opportunities", "academic research"], "src": "实训 7（2019 真题）"}, {"k": "R2-4", "n": 4, "root": "三段", "sub": "二选一", "func": "个人型 · 偏好（方式类图：锻炼、阅读、出行）", "zh": "作为一名备考的大学生，我更喜欢【①做法】，这有助于我【②作用1】并保持【③作用2】。", "sent": "As a senior preparing for the national entrance exams, I prefer ___, which helps me ___ and ___.", "base": 0, "hint": ["① 偏好的做法（动名词或名词） — 例：playing basketball with my classmates / reading paper books", "② 作用 1（动词原形短语） — 例：release pressure / improve my eyesight", "③ 作用 2（名词短语） — 例：physical health / learning efficiency", "⚠ prefer 后接名词性成分，接动词要用 -ing；which helps me 后面是并列的两项，别写成完整句。用于方式类图（锻炼、阅读、出行）。"], "ex": ["playing basketball with my classmates", "release pressure", "physical health"], "src": "实训 9（2021 真题）"}, {"k": "R2-5", "n": 5, "root": "三段", "sub": "二选一", "func": "个人型 ＋ 表态（末段要回扣社会意义）", "zh": "作为忙于备考的大四学生，我经常【①做法】。在我看来，这一【②事物】反映出【③】已被深刻改变，值得进一步支持。", "sent": "As a busy senior preparing for the national entrance exams, I often ___. In my view, this ___ reflects how deeply ___ has changed our way of life, and it deserves further support.", "base": 0, "hint": ["① 自己的具体做法（动词短语） — 例：buy books and daily necessities online / take online courses on my phone", "② 图里的事物（名词，用 this / the 指代） — 例：boom / trend", "③ 被改变的生活面（名词短语） — 例：shopping / the way we study", "⚠ 这是唯一自带「表态收尾」的个人型末段：In my view 那句把个人经历收回社会意义，缺它就退回只写个人偏好。reflects 后接 how deeply 引导的从句，不能接 that。"], "ex": ["buy books and daily necessities online", "boom", "shopping"], "src": "实训 10（2022 真题）"}]}, {"id": "C1", "name": "小作文·卡C 请求建议（1/2）", "start": "11/28", "small": true, "items": [{"k": "C1-1", "n": 1, "root": "首段", "sub": "二选一", "func": "身份 + 目的（求助）", "zh": "作为【①学校】一名关注【②事项】的大四学生，我写信是想请你帮忙寻找【③对象】。", "sent": "As a senior at ___ who pays great attention to ___, I am writing to ask for your help in finding ___.", "base": 0, "hint": ["① 学校名 — 例：Peking University / this university", "② 名词短语（你关注的事） — 例：Project Hope / rural education", "③ 名词短语 — 例：a child in a remote area who needs financial support / a part-time job on campus", "⚠ As 引出身份，who 从句说明你为什么写这封信。①学校名前不加 the。"], "ex": ["Peking University", "Project Hope", "a child in a remote area who needs financial support"], "src": "资助信"}, {"k": "C1-2", "n": 2, "root": "首段", "sub": "二选一", "func": "身份 + 目的（建议）", "zh": "作为本校一名特别喜欢【①做某事】的大四学生，我写信是想就改进【②对象】提几点建议。", "sent": "As a senior at this university who is particularly fond of ___, I am writing to make some suggestions on improving ___.", "base": 0, "hint": ["① 动名词短语（你的习惯） — 例：reading in the library in my spare time / eating in the school canteen", "② 名词短语，带 the — 例：the library service / the school canteen", "⚠ fond of 后接 doing。As 身份要和后面的建议对象相关。"], "ex": ["reading in the library in my spare time", "the library service"], "src": "图书馆信"}, {"k": "C1-3", "n": 3, "root": "首段", "sub": "二选一", "func": "接受邀请并说明来意", "zh": "很高兴收到你策划【①活动名】的邀请。今天我写信是想分享我的想法和安排。", "sent": "I am pleased to receive your invitation to plan the ___. Today I am writing to share my ideas and arrangements.", "base": 0, "hint": ["① 活动全名（单数） — 例：the graduation party / a spring outing", "⚠ 2019 型（接受邀请并交计划）；接第二句 share my ideas and arrangements 已把两个任务点分工，不要重复 introduce。"], "ex": ["the graduation party"], "src": "实训7（19 年）"}, {"k": "C1-4", "n": 4, "root": "二段", "sub": "", "func": "指出问题", "zh": "【①】的种类和数量满足不了学生的需求。", "sent": "The variety and number of ___ cannot meet students' needs.", "base": 0, "hint": ["① 可数名词复数 — 例：books / sports facilities", "⚠ students' needs 换成本题的对象（readers' needs / customers' needs）。"], "ex": ["books"], "src": "图书馆信"}, {"k": "C1-5", "n": 5, "root": "二段", "sub": "", "func": "提建议（对机构，委婉）", "zh": "如果你能延长【②时间或范围】，会很有帮助。", "sent": "It would be very helpful if you could extend ___.", "base": 1, "hint": ["② 时间或范围类名词 — 例：the opening hours / the borrowing period", "⚠ extend 只能配时间或范围。建议不是「延长」就换 I would appreciate it if you could ___。"], "ex": ["the opening hours"], "src": "图书馆信"}, {"k": "C1-6", "n": 6, "root": "二段", "sub": "", "func": "有礼貌地请求", "zh": "如果你能【③做某事】，我将不胜感激。", "sent": "I would appreciate it if you could ___.", "base": 2, "hint": ["③ 动词原形短语 — 例：send me the details / add more English books"], "ex": ["send me the details"], "src": "批改记录"}, {"k": "C1-7", "n": 7, "root": "二段", "sub": "2019 型", "func": "提议题", "zh": "我建议的题目是“【①话题】”。", "sent": "I would suggest the topic \"___\".", "base": 0, "hint": ["① 话题原文，实词首字母大写 — 例：Online Learning: Pros and Cons / Should College Students Take Part-time Jobs?"], "ex": ["Online Learning: Pros and Cons"], "src": "实训7"}]}, {"id": "C2", "name": "小作文·卡C 请求建议（2/2）", "start": "11/30", "small": true, "items": [{"k": "C2-1", "n": 1, "root": "首段", "sub": "二选一", "func": "目的（策划游览）", "zh": "今天我写信是想为你策划一次【①地点】的游览。", "sent": "Today I am writing to plan a tour of ___ for you.", "base": 0, "hint": ["① 地点（单数） — 例：the Summer Palace / a nearby water town", "⚠ 2020 型（推荐景点 + 提醒带物品）；只用于「帮别人安排游览」，不用于给机构提建议。"], "ex": ["the Summer Palace"], "src": "实训8（20 年）"}, {"k": "C2-2", "n": 2, "root": "二段", "sub": "2019 型", "func": "说理由（一句内说完）", "zh": "越来越多的【①人群】拥有【②事物】，这给我们带来便利，但也造成了【③问题】。", "sent": "More and more ___ have ___, which has brought us convenience but also caused ___.", "base": 0, "hint": ["① 可数名词复数（主体） — 例：college students / young people", "② 过去分词或形容词（拥有的东西 / 呈现的状态） — 例：access to the Internet / part-time jobs", "③ 负面结果（名词短语） — 例：distractions in study / pressure on health", "⚠ which 指代前面整件事，非限定从句前必须有逗号；转折 but also 前后要对称（都是名词短语）。这句是「指出问题」，不写数字。"], "ex": ["college students", "access to the Internet", "distractions in study"], "src": "实训7（原稿此处占全篇四分之一，只留一句）"}, {"k": "C2-3", "n": 3, "root": "二段", "sub": "2020 型", "func": "给游览建议", "zh": "我推荐【①地点】，在那里你可以欣赏【②景物】，并加深对【③对象】的了解。", "sent": "I would recommend ___, where you can appreciate ___ and deepen your understanding of ___.", "base": 0, "hint": ["① 地点，带 the 或专有名词 — 例：the Bund / Yu Garden", "② 能看到的东西（名词） — 例：the old buildings / traditional architecture", "③ 理解对象（名词） — 例：the history of Shanghai / Chinese culture", "⚠ where 只接地点。推荐的是书、课程等非地点时，改成 which helps you ___。"], "ex": ["the Bund", "the old buildings", "the history of Shanghai"], "src": "实训8"}, {"k": "C2-4", "n": 4, "root": "二段", "sub": "2020 型", "func": "说明集合安排", "zh": "游览定于【④钟点】（【⑤日期】）开始，约持续【⑥时长】，所以我们【⑦钟点】在【⑧地点】集合。", "sent": "The tour is scheduled to start at ___ on ___ and last about ___, so we will gather at ___ near ___.", "base": 3, "hint": ["④ 钟点（出发时间） — 例：8 a.m. / 9:30", "⑤ 日期 — 例：next Saturday / May 20", "⑥ 时长 — 例：a whole morning / six hours", "⑦ 集合钟点（比出发早 10–15 分钟） — 例：7:50 a.m. / 8 a.m.", "⑧ 集合地点 — 例：the school gate / the east entrance of the park", "⚠ be scheduled to do 用被动结构，start 不能写成 will start；so 后面接的是给对方的行动要求，所以用 we will gather。"], "ex": ["8 a.m.", "next Saturday", "a whole morning", "7:50 a.m.", "the school gate"], "src": "实训8"}, {"k": "C2-5", "n": 5, "root": "二段", "sub": "2020 型", "func": "提醒（一条一句）", "zh": "请记得带上【⑨物品1】和【⑩物品2】。", "sent": "Please remember to bring ___ and ___.", "base": 8, "hint": ["⑨ 物品 1 — 例：an umbrella / your student ID", "⑩ 物品 2 — 例：a bottle of water / comfortable shoes"], "ex": ["an umbrella", "a bottle of water"], "src": "实训8"}, {"k": "C2-6", "n": 6, "root": "末段", "sub": "二选一", "func": "请对方确认", "zh": "请告诉我这个题目是否合适，我也随时愿意做进一步准备。", "sent": "Please let me know if the topic works for you, and I am ready to make further preparations.", "base": 0, "hint": ["⚠ works for you = 对你合适；只用于请对方确认方案（2019 型），不用于道歉信。"], "ex": [], "src": "实训7"}, {"k": "C2-7", "n": 7, "root": "末段", "sub": "二选一", "func": "结尾（回扣）", "zh": "希望我的建议能被考虑。", "sent": "I hope my suggestions will be taken into consideration.", "base": 0, "hint": [], "ex": [], "src": "图书馆信"}]}], "plan": {"11/16": [["新", "A"]], "11/17": [["复", "A"]], "11/18": [["新", "D"]], "11/19": [["复", "A"], ["复", "D"]], "11/20": [["新", "B"]], "11/21": [["复", "D"], ["复", "B"]], "11/22": [["新", "B2"], ["复", "B"]], "11/23": [["复", "A"], ["复", "B2"]], "11/24": [["新", "R1"], ["复", "B2"]], "11/25": [["复", "D"], ["复", "R1"]], "11/26": [["新", "R2"], ["复", "R1"]], "11/27": [["复", "B"], ["复", "R2"]], "11/28": [["新", "C1"], ["复", "B2"]], "11/29": [["复", "A"], ["复", "C1"]], "11/30": [["新", "C2"], ["复", "R2"]], "12/1": [["复", "R1"], ["复", "C2"]], "12/2": [["复", "D"], ["复", "C1"]], "12/3": [["复", "R2"], ["复", "C2"]], "12/4": [["复", "B"]], "12/5": [["复", "C1"]], "12/6": [["复", "B2"]], "12/7": [["复", "C2"]], "12/8": [["复", "R1"]], "12/10": [["复", "R2"]], "12/12": [["复", "C1"]], "12/14": [["复", "C2"]], "12/15": [["终", "A"], ["终", "B"]], "12/16": [["终", "D"]], "12/17": [["终", "C1"], ["终", "C2"]], "12/18": [["终", "错句卡"]]}}</script><script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const CIR='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+const now=new Date(),TK=(now.getMonth()+1)+'/'+now.getDate();
+const ISO=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const L=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch(e){return def}};
+const S=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}};
+let wrong=L('recite.wrong',{}),done=L('recite.done',{}),log=L('drill.log',{}),inp=L('drill.inputs',{}),pref=L('drill.pref',{});
+if(!log[ISO])log[ISO]={};
+if(inp.d!==ISO)inp={d:ISO,v:{}};
+const TODAY=D.plan[TK]||[],TIDS=TODAY.map(x=>x[1]);
+const ITEM={};D.groups.forEach(g=>g.items.forEach(it=>{it.g=g;ITEM[it.k]=it}));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/*CORE*/
+const norm=s=>s.replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/[—–]/g,'-');
+const TOK=/_{2,}|[A-Za-z0-9]+(?:['\-][A-Za-z0-9]+)*%?|[^\s\w]/g;
+const toks=s=>norm(s).match(TOK)||[];
+const isP=t=>/^[^\w]$/.test(t);
+const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
+function lev(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+// 答案词元 A（___ 为通配，可吞任意多个词，空着记 1 错）对齐用户词元 U，返回逐项操作
+function align(sent,text){
+  const A=toks(sent).map(t=>({t,w:/^_+$/.test(t)})),U=toks(text),n=A.length,m=U.length,E=1e-3;
+  const dp=[],op=[],fr=[];
+  for(let i=0;i<=n;i++){dp.push(new Float64Array(m+1).fill(Infinity));op.push(new Int8Array(m+1));fr.push(new Int32Array(m+1))}
+  for(let j=0;j<=m;j++){dp[0][j]=j;op[0][j]=3}
+  for(let i=1;i<=n;i++){const a=A[i-1];
+    for(let j=0;j<=m;j++){
+      if(a.w){let b=dp[i-1][j]+1,o=2,f=j;
+        for(let q=0;q<j;q++){const c=dp[i-1][q]+E*(j-q);if(c<b){b=c;o=4;f=q}}
+        dp[i][j]=b;op[i][j]=o;fr[i][j]=f;continue}
+      let b=Infinity,o=0;
+      if(j>0){b=dp[i-1][j-1]+(same(a.t,U[j-1])?0:1);o=1}
+      if(dp[i-1][j]+1<b){b=dp[i-1][j]+1;o=2}
+      if(j>0&&dp[i][j-1]+1<b){b=dp[i][j-1]+1;o=3}
+      dp[i][j]=b;op[i][j]=o}}
+  const ops=[];let i=n,j=m;
+  while(i>0||j>0){
+    const o=i===0?3:op[i][j];
+    if(o===1){const a=A[i-1].t,u=U[j-1];ops.push(same(a,u)?{k:'ok',u}:{k:'sub',a,u});i--;j--}
+    else if(o===2){ops.push(A[i-1].w?{k:'empty'}:{k:'miss',a:A[i-1].t});i--}
+    else if(o===3){ops.push({k:'extra',u:U[j-1]});j--}
+    else{const f=fr[i][j];ops.push({k:'slot',u:U.slice(f,j)});j=f;i--}}
+  ops.reverse();
+  const cats=[];
+  ops.forEach(x=>{
+    if(x.k==='sub')cats.push(isP(x.a)||isP(x.u)?'标点':(lev(x.a.toLowerCase(),x.u.toLowerCase())<=2&&Math.max(x.a.length,x.u.length)>=4?'拼写':'用词'));
+    else if(x.k==='miss')cats.push(isP(x.a)?'标点':'漏词');
+    else if(x.k==='extra')cats.push(isP(x.u)?'标点':'多词');
+    else if(x.k==='empty')cats.push('槽位没填')});
+  const total=A.filter(a=>!a.w).length,good=ops.filter(x=>x.k==='ok').length;
+  return {ops,cats,ok:cats.length===0,good,total};
+}
+/*END*/
+
+function joinT(ts){let s='';ts.forEach(t=>{s+=(s&&!/^[,.;:?!%)]$/.test(t.t)?' ':'')+t.h});return s}
+function diffHtml(r,base){let si=0;const ts=[];
+  r.ops.forEach(x=>{
+    if(x.k==='ok')ts.push({t:x.u,h:esc(x.u)});
+    else if(x.k==='sub')ts.push({t:x.u,h:'<del>'+esc(x.u)+'</del><ins>'+esc(x.a)+'</ins>'});
+    else if(x.k==='miss')ts.push({t:x.a,h:'<ins class="miss">'+esc(x.a)+'</ins>'});
+    else if(x.k==='extra')ts.push({t:x.u,h:'<del>'+esc(x.u)+'</del>'});
+    else if(x.k==='slot')ts.push({t:'x',h:'<span class="fill">'+esc(x.u.join(' '))+'<sup>'+CIR[base+si++]+'</sup></span>'});
+    else ts.push({t:'x',h:'<span class="empty">___'+CIR[base+si++]+'</span>'})});
+  return joinT(ts)}
+function ansHtml(it){let j=0;return esc(it.sent).replace(/_{3}/g,()=>'<span class="slot">___'+CIR[it.base+j++]+'</span>')}
+const exSent=it=>{let j=0;return it.sent.replace(/_{3}/g,()=>it.ex[j++]||'something')};
+const zhHtml=s=>esc(s).replace(/【([^】]*)】/g,'<span class="sl">【$1】</span>');
+
+// ── 朗读（浏览器自带，不联网）──
+const SS=window.speechSynthesis;let VO=[];
+const vSel=document.getElementById('voice'),rSel=document.getElementById('rate');
+function loadVoices(){if(!SS)return;VO=SS.getVoices().filter(v=>/^en/i.test(v.lang));
+  vSel.innerHTML=VO.map(v=>'<option'+(v.name===pref.voice?' selected':'')+'>'+esc(v.name)+'</option>').join('')||'<option>（无英文声音）</option>'}
+if(SS){loadVoices();SS.onvoiceschanged=loadVoices}else{vSel.innerHTML='<option>浏览器不支持朗读</option>';vSel.disabled=true}
+// 数字框与滑块联动：滑块拖动、数字框边打边生效，失焦/回车时超界的数夹回范围
+function numPair(rg,nb,get,set,k){k=k||1;const lo=+nb.min,hi=+nb.max;
+  const put=(x,fix)=>{if(!isFinite(x)||x===''){if(fix)nb.value=+(get()*k).toFixed(2);return}x=+x;
+    if(x<lo||x>hi){if(!fix)return;x=Math.min(hi,Math.max(lo,x))}if(fix)nb.value=x;set(x/k)};
+  rg.addEventListener('input',()=>{nb.value=+(rg.value*k).toFixed(2);set(+rg.value)});
+  nb.addEventListener('input',()=>{if(nb.value!=='')put(nb.value,false)});
+  nb.addEventListener('change',()=>put(nb.value===''?NaN:nb.value,true));
+  nb.addEventListener('keydown',e=>{if(e.key==='Enter'){put(nb.value===''?NaN:nb.value,true);nb.blur()}})}
+const rR=document.getElementById('rateR');rSel.value=rR.value=+pref.rate||1;
+numPair(rR,rSel,()=>+rR.value,x=>{rR.value=x;rSel.value=+(+x).toFixed(2);pref.rate=+x;S('drill.pref',pref)});
+vSel.onchange=()=>{pref.voice=vSel.value;S('drill.pref',pref)};
+// 同一个按钮：点一下读，再点暂停，再点接着读；点别的按钮就停掉当前、改读新的
+let cur=null;
+function mark(b,s){if(!b)return;if(!b.dataset.ic)b.dataset.ic=b.textContent;
+  b.textContent=s?b.dataset.ic.replace('🔊',s==='play'?'⏸':'▶'):b.dataset.ic;
+  b.classList.toggle('playing',s==='play');b.classList.toggle('paused',s==='pause')}
+function say(list,btn){if(!SS){alert('这个浏览器不支持朗读，换 Edge 或 Chrome');return}
+  if(btn&&cur&&cur.btn===btn){if(cur.s==='play'){SS.pause();cur.s='pause'}else{SS.resume();cur.s='play'}mark(btn,cur.s);return}
+  SS.cancel();if(cur)mark(cur.btn,'');cur=null;
+  const v=VO.find(x=>x.name===vSel.value);
+  const arr=(Array.isArray(list)?list:[list]).map(t=>t.replace(/_{2,}/g,' blank ')).filter(t=>t.trim());
+  if(!arr.length)return;
+  const tok={btn,s:'play'};cur=tok;mark(btn,'play');
+  arr.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=+rSel.value||1;
+    if(i===arr.length-1)u.onend=u.onerror=()=>{if(cur===tok){cur=null;mark(btn,'')}};SS.speak(u)})}
+
+// ── 渲染 ──
+const main=document.getElementById('main'),nav=document.getElementById('gs');
+const BCOLS=[['l','首段 + 二段'],['r','结尾段']];
+const bside=g=>g.items.some(it=>it.root==='三段'||it.root==='末段')?'r':'l';
+const COLS=[['A','卡 A　告知 + 邀请'],['B','卡 B　感谢 / 接受邀请 / 道歉'],['C','卡 C　请求 / 建议 / 投诉']];
+main.insertAdjacentHTML('beforeend','<div class="cols" id="cols">'+COLS.map(c=>'<div class="col" data-c="'+c[0]+'"><h2>'+c[1]+' <small>'+D.groups.filter(g=>g.small&&g.id[0]===c[0]).reduce((s,g)=>s+g.items.length,0)+' 句</small></h2><p class="none" hidden>今天这类没有安排</p></div>').join('')+'</div><div class="cols big2" id="bigc">'+BCOLS.map(c=>'<div class="col bc" data-b="'+c[0]+'"><h2>'+c[1]+' <small>'+D.groups.filter(g=>!g.small&&bside(g)===c[0]).reduce((s,g)=>s+g.items.length,0)+' 句</small></h2><p class="none" hidden>今天这段没有安排</p></div>').join('')+'</div>');
+const home=g=>g.small?document.querySelector('.col[data-c="'+g.id[0]+'"]'):document.querySelector('.col[data-b="'+bside(g)+'"]');
+const PC={'首段':'p1','二段':'p2','三段':'p3','末段':'p4'};
+D.groups.forEach(g=>{
+  const on=TIDS.indexOf(g.id)>=0,cls=(g.small?'small':'big')+(on?' on':'');
+  nav.insertAdjacentHTML('beforeend','<a href="#g-'+g.id+'" class="'+cls+'" data-g="'+g.id+'">'+g.id+' · '+esc(g.name.replace(/^.*·/,''))+' <span class="dn"></span></a>');
+  let h='<section class="g '+cls+'" id="g-'+g.id+'" data-g="'+g.id+'"><h3><span class="gid">'+g.id+'</span>'+esc(g.name)+
+    '<small>'+g.start+' 新学 · '+g.items.length+' 句</small><span class="prog"></span><span class="sp1"></span>'+
+    '<button class="gsay" title="槽位用例子填满再读，例子不背">🔊 读整组</button><button class="gclr">清空本组</button></h3>';
+  let last='';
+  g.items.forEach(it=>{
+    if(it.root!==last){h+='<div class="pr '+(PC[it.root]||'p2')+'">'+it.root+'</div>';last=it.root}
+    h+='<div class="it" id="it-'+it.k+'" data-k="'+it.k+'"><div class="pq"><b>'+it.n+'</b><span class="zh">'+zhHtml(it.zh)+'</span>'+
+      '<span class="fn">〔'+esc(it.func)+(it.sub?'（'+esc(it.sub)+'）':'')+'〕</span><span class="wc"></span></div>'+
+      '<textarea rows="1" spellcheck="false" autocomplete="off" placeholder="默写整句，___ 处填本题内容；Enter 检查"></textarea>'+
+      '<div class="bar"><button class="pri ck">检查</button><button class="sp" title="槽位用例子填">🔊 答案</button>'+
+      '<button class="spm">🔊 我写的</button><button class="sh">看答案</button><button class="hi">槽位提示</button><span class="res"></span></div>'+
+      '<div class="diff"></div><div class="cats"></div>'+
+      '<div class="ansb" hidden>'+ansHtml(it)+'<div class="src">来源：'+esc(it.src)+'</div></div>'+
+      '<ul class="hintb" hidden>'+it.hint.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'});
+  home(g).insertAdjacentHTML('beforeend',h+'</section>')});
+
+const box=k=>document.getElementById('it-'+k);
+function grow(ta){ta.style.height='auto';ta.style.height=ta.scrollHeight+2+'px'}
+function check(k,count){
+  const it=ITEM[k],el=box(k),ta=el.querySelector('textarea'),text=ta.value.trim();
+  const res=el.querySelector('.res'),df=el.querySelector('.diff'),ct=el.querySelector('.cats');
+  if(!text){el.classList.remove('ok','bad');res.textContent='';df.innerHTML='';ct.innerHTML='';return null}
+  const r=align(it.sent,text);
+  df.innerHTML=diffHtml(r,it.base);
+  ct.innerHTML=r.cats.map(c=>'<span>'+c+'</span>').join('');
+  el.classList.toggle('ok',r.ok);el.classList.toggle('bad',!r.ok);
+  res.className='res '+(r.ok?'ok':'bad');
+  res.textContent=r.ok?'✓ 全对':('✗ '+r.cats.length+' 处错（模板词 '+r.good+'/'+r.total+'）');
+  el.querySelector('.ansb').hidden=r.ok;
+  if(count){const e=log[ISO][k]||{t:0,ok:false,c:false};e.t++;e.ok=r.ok;
+    if(!r.ok&&!e.c){wrong[k]=(wrong[k]||0)+1;e.c=true;S('recite.wrong',wrong)}
+    log[ISO][k]=e;S('drill.log',log);
+    const g=it.g;if(g.items.every(x=>log[ISO][x.k])){done[TK+'|'+g.id]=true;S('recite.done',done)}}
+  return r}
+function paint(){
+  document.querySelectorAll('.it').forEach(el=>{const n=wrong[el.dataset.k]||0;el.querySelector('.wc').textContent=n?'错 '+n+' 次':''});
+  let tot=0,ok=0;const bad=[];
+  D.groups.forEach(g=>{let c=0,o=0;g.items.forEach(it=>{const e=log[ISO][it.k];if(e){c++;if(e.ok)o++;else bad.push(it)}});tot+=c;ok+=o;
+    document.querySelector('#g-'+g.id+' .prog').textContent=c?('今天已查 '+c+'/'+g.items.length+'，全对 '+o):'';
+    document.querySelector('nav.gs a[data-g="'+g.id+'"] .dn').textContent=done[TK+'|'+g.id]?'✓':''});
+  const t=document.getElementById('today');
+  t.textContent=TODAY.length?('今天 '+TK+'：'+TODAY.map(x=>x[0]+' '+x[1]).join('，')):('今天 '+TK+'：无默写安排');
+  document.getElementById('sum').innerHTML='今天已检查 <b>'+tot+'</b> 句，当前全对 <b>'+ok+'</b> 句'+
+    (bad.length?'；还没改对的：<ul>'+bad.map(it=>'<li><a href="#it-'+it.k+'">'+it.k+' '+esc(it.func)+'</a></li>').join('')+'</ul>':'。')}
+function save(k,v){inp.v[k]=v;S('drill.inputs',inp)}
+
+main.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;grow(e.target);save(e.target.closest('.it').dataset.k,e.target.value)});
+main.addEventListener('keydown',e=>{if(e.target.tagName!=='TEXTAREA'||e.key!=='Enter'||e.shiftKey||e.isComposing)return;
+  e.preventDefault();const el=e.target.closest('.it'),r=check(el.dataset.k,true);paint();
+  if(r&&r.ok){const all=[...document.querySelectorAll('.it')],nx=all[all.indexOf(el)+1];
+    if(nx&&nx.offsetParent){const ta=nx.querySelector('textarea');ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}});
+main.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const el=b.closest('.it'),sec=b.closest('.g');
+  if(b.classList.contains('gsay')){say(D.groups.find(g=>g.id===sec.dataset.g).items.map(exSent),b);return}
+  if(b.classList.contains('gclr')){if(!confirm('清空本组今天写的内容？（错题计数保留）'))return;
+    D.groups.find(g=>g.id===sec.dataset.g).items.forEach(it=>{const x=box(it.k),ta=x.querySelector('textarea');ta.value='';grow(ta);
+      delete inp.v[it.k];delete log[ISO][it.k];check(it.k,false);x.querySelector('.ansb').hidden=true});
+    S('drill.inputs',inp);S('drill.log',log);paint();return}
+  if(!el)return;const k=el.dataset.k,it=ITEM[k];
+  if(b.classList.contains('ck')){check(k,true);paint()}
+  else if(b.classList.contains('sp'))say(exSent(it),b);
+  else if(b.classList.contains('spm'))say(el.querySelector('textarea').value,b);
+  else if(b.classList.contains('sh'))el.querySelector('.ansb').hidden=!el.querySelector('.ansb').hidden;
+  else if(b.classList.contains('hi'))el.querySelector('.hintb').hidden=!el.querySelector('.hintb').hidden});
+main.addEventListener('click',e=>{if(document.body.classList.contains('dict')&&e.target.closest('.zh'))e.target.closest('.zh').style.filter='none'});
+
+const sa=document.getElementById('showall');
+sa.onclick=()=>{const bs=[...document.querySelectorAll('.it')].filter(x=>x.offsetParent).map(x=>x.querySelector('.ansb')),
+  show=bs.some(b=>b.hidden);bs.forEach(b=>b.hidden=!show);sa.textContent=show?'🙈 隐藏全部答案':'👁 显示全部答案'};
+const dk=document.getElementById('dict');dk.checked=!!pref.dict;document.body.classList.toggle('dict',dk.checked);
+dk.onchange=()=>{pref.dict=dk.checked;S('drill.pref',pref);document.body.classList.toggle('dict',dk.checked);
+  document.querySelectorAll('.zh').forEach(z=>z.style.filter='')};
+let only=false,tab=pref.tab==='big'?'big':'small';const ob=document.getElementById('onlyToday');
+const isSmall=id=>D.groups.find(g=>g.id===id).small;
+function apply(){
+  const show=id=>(tab==='small')===isSmall(id)&&!(only&&TIDS.indexOf(id)<0);
+  document.querySelectorAll('.g').forEach(g=>g.hidden=!show(g.dataset.g));
+  document.querySelectorAll('nav.gs a').forEach(a=>a.hidden=!show(a.dataset.g));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const n=D.groups.filter(g=>show(g.id)).length;
+  document.getElementById('empty').hidden=n>0;
+  document.body.classList.toggle('t-small',tab==='small');
+  document.getElementById('cols').hidden=tab!=='small';document.getElementById('bigc').hidden=tab==='small';
+  document.querySelectorAll('.col').forEach(c=>c.querySelector('.none').hidden=!!c.querySelector('.g:not([hidden])'));
+  ob.textContent=only?'显示全部':'只看今天';view()}
+const FF={g:'Georgia,"Times New Roman",serif',t:'"Times New Roman",Times,serif',a:'Arial,"Segoe UI",sans-serif',c:'Consolas,"Courier New",monospace'};
+const VDEF={small:{w:1680,f:1,ff:'g'},big:{w:1680,f:1,ff:'g'}};
+const vw=()=>{pref.view=pref.view||{};return pref.view[tab]=Object.assign({},VDEF[tab],pref.view[tab])};
+const $=id=>document.getElementById(id);
+function view(){const v=vw(),bs=document.body.style;
+  bs.setProperty('--mw',v.w>=2400?'none':v.w+'px');bs.setProperty('--fs',v.f);bs.setProperty('--ff',FF[v.ff]||FF.g);
+  $('vwt').textContent=tab==='small'?'小作文：':'大作文：';$('vwW').value=v.w;$('vwF').value=v.f;$('vwFF').value=v.ff;
+  $('vwWo').textContent=v.w>=2400?'（满屏）':'';
+  if(document.activeElement!==$('vwWn'))$('vwWn').value=v.w;if(document.activeElement!==$('vwFn'))$('vwFn').value=Math.round(v.f*100);
+  document.querySelectorAll('textarea').forEach(t=>{if(t.offsetParent)grow(t)});hh()}
+function hh(){document.body.style.setProperty('--hh',Math.ceil(document.querySelector('header').getBoundingClientRect().height)+'px')}
+addEventListener('resize',hh);
+numPair($('vwW'),$('vwWn'),()=>vw().w,x=>{vw().w=Math.round(x);S('drill.pref',pref);view()});
+numPair($('vwF'),$('vwFn'),()=>vw().f,x=>{vw().f=+x.toFixed(2);S('drill.pref',pref);view()},100);
+$('vwFF').onchange=e=>{vw().ff=e.target.value;S('drill.pref',pref);view()};
+$('vwR').onclick=()=>{delete pref.view[tab];S('drill.pref',pref);view()};
+document.querySelectorAll('.tab').forEach(b=>{
+  const ids=D.groups.filter(g=>(b.dataset.t==='small')===g.small);
+  b.querySelector('small').textContent=ids.reduce((s,g)=>s+g.items.length,0)+' 句'+(ids.some(g=>TIDS.indexOf(g.id)>=0)?' · 今天有':'');
+  b.onclick=()=>{tab=b.dataset.t;pref.tab=tab;S('drill.pref',pref);apply();window.scrollTo(0,0)}});
+ob.onclick=()=>{only=!only;apply()};
+document.getElementById('sum').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+  const it=ITEM[a.getAttribute('href').slice(4)];if(!it)return;
+  const t=it.g.small?'small':'big';if(t!==tab||(only&&TIDS.indexOf(it.g.id)<0)){tab=t;only=false;pref.tab=tab;S('drill.pref',pref);apply()}});
+apply();
+Object.keys(inp.v).forEach(k=>{const el=box(k);if(!el)return;const ta=el.querySelector('textarea');ta.value=inp.v[k];grow(ta);if(log[ISO][k])check(k,false)});
+paint();
+</script></body></html>

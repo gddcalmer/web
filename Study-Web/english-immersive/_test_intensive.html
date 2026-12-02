@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>test</title></head>
+<body>
+<div id="intensivePage"><div id="intensivePageContainer"></div></div>
+<pre id="result">PENDING</pre>
+<script src="js/data-dict.js"></script>
+<script src="js/data-2021.js"></script>
+<script src="js/data-exam-2010.js"></script>
+<script src="js/data-exam-2011.js"></script>
+<script src="js/data-exam-2012.js"></script>
+<script src="js/data-exam-2013.js"></script>
+<script src="js/data-exam-2014.js"></script>
+<script src="js/data-exam-2015.js"></script>
+<script src="js/data-exam-2016.js"></script>
+<script src="js/data-exam-2017.js"></script>
+<script src="js/data-exam-2018.js"></script>
+<script src="js/data-exam-2019.js"></script>
+<script src="js/data-exam-2020.js"></script>
+<script src="js/data-exam-2022.js"></script>
+<script src="js/data-exam-2023.js"></script>
+<script src="js/data-exam-2024.js"></script>
+<script src="js/data-exam-2025.js"></script>
+<script src="js/data-exam-2026.js"></script>
+<script src="js/data-lab-2021.js"></script>
+<script src="js/data-lab-2021-r2.js"></script>
+<script src="js/data-lab-2021-r3.js"></script>
+<script src="js/data-lab-2021-r4.js"></script>
+<script src="js/data-verb-2021.js"></script>
+<script src="js/data-lab-2025.js"></script>
+<script src="js/data-verb-2025.js"></script>
+<script src="js/data-lab-2026.js"></script>
+<script src="js/data-verb-2026.js"></script>
+<script src="js/data.js"></script>
+<script src="js/coach-spec.js"></script>
+<script src="js/dictionary.js"></script>
+<script src="js/intensive.js"></script>
+<script>
+try {
+  const sec = window.KAOYAN_DATA.EXAMS['2026'].sections.reading1;
+  const all = sec.paragraphs.flatMap(p => p.sentences);
+  window.IntensiveModule.render(sec, {});
+  const r = {
+    lab: Object.keys(sec.sentenceLab || {}).length,
+    verb: Object.keys(sec.verbDirection || {}).length,
+    sentences: all.length,
+    zhFilled: all.filter(s => s.zh).length,
+    roles: sec.paragraphs.map(p => p.role).filter(Boolean).length,
+    gists: sec.paragraphs.map(p => p.gist).filter(Boolean).length,
+    labCards: document.querySelectorAll('.lab-card').length,
+    verbCards: document.querySelectorAll('.verb-card').length,
+    trimSpans: document.querySelectorAll('.lab-trim .mk').length,
+    verbMarks: document.querySelectorAll('.verb-source .vh-verb, .verb-source .vh-conn').length
+  };
+  document.getElementById('result').textContent = 'RESULT ' + JSON.stringify(r);
+} catch (e) {
+  document.getElementById('result').textContent = 'ERROR ' + e.message + '\n' + e.stack;
+}
+</script>
+</body>
+</html>
